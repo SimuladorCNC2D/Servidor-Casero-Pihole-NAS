@@ -68,19 +68,28 @@
     @media (max-width:1200px) { .page { grid-template-columns:minmax(0,880px); } .ad-col { display:none; } }
 
     /* ===== ANUNCIOS SIMULADOS ===== */
-    .ad { position:relative; overflow:hidden; border-radius:8px; border:1px solid rgba(255,255,255,.25); background:var(--g); color:#fff; box-shadow:0 3px 10px rgba(0,0,0,.25); }
+    .ad { position:relative; overflow:hidden; border-radius:8px; border:1px solid rgba(255,255,255,.25); background:var(--g); color:#fff; box-shadow:0 3px 10px rgba(0,0,0,.25); transition:opacity .25s, transform .25s; }
+    .ad.closing { opacity:0; transform:scale(.9); }
+    .ad.closed { display:none !important; }
     .ad-sky { width:160px; min-height:300px; }
     .ad-box { width:160px; min-height:190px; }
     .ad-banner { width:100%; min-height:90px; }
+    .ad-sticky { width:100%; min-height:58px; border-radius:0; border-left:none; border-right:none; border-bottom:none; }
     .ad-tag { position:absolute; top:3px; left:5px; font-size:8px; letter-spacing:.5px; text-transform:uppercase; opacity:.75; z-index:2; }
-    .ad-x { position:absolute; top:2px; right:4px; font-size:11px; opacity:.7; z-index:2; cursor:default; }
+    .ad-x { position:absolute; top:4px; right:4px; z-index:3; width:20px; height:20px; padding:0; display:flex; align-items:center; justify-content:center; border:none; border-radius:50%; background:rgba(0,0,0,.4); color:#fff; font-size:11px; line-height:1; cursor:pointer; }
+    .ad-x:hover { background:rgba(0,0,0,.75); }
     .ad-body { padding:22px 10px 12px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; height:100%; justify-content:center; }
-    .ad-banner .ad-body { flex-direction:row; justify-content:center; gap:16px; padding:18px 14px 10px; flex-wrap:wrap; }
+    .ad-banner .ad-body { flex-direction:row; justify-content:center; gap:16px; padding:18px 34px 10px 14px; flex-wrap:wrap; }
+    .ad-sticky .ad-body { flex-direction:row; justify-content:center; gap:10px; padding:8px 36px 8px 10px; flex-wrap:nowrap; text-align:left; }
+    .ad-sticky .ad-emoji { font-size:24px; }
+    .ad-sticky .ad-title { font-size:13px; }
+    .ad-sticky .ad-sub { display:none; }
     .ad-emoji { font-size:34px; line-height:1; }
     .ad-title { font-weight:900; font-size:16px; line-height:1.1; text-transform:uppercase; text-shadow:0 2px 0 rgba(0,0,0,.3); }
     .ad-banner .ad-title { font-size:20px; }
     .ad-sub { font-size:11px; opacity:.95; }
-    .ad-cta { border:none; background:#fde047; color:#111; font-weight:800; font-size:12px; padding:7px 12px; border-radius:4px; cursor:pointer; animation:pulseAd 1.2s infinite; }
+    .ad-cta { display:inline-block; border:none; text-decoration:none; background:#fde047; color:#111; font-weight:800; font-size:12px; padding:7px 12px; border-radius:4px; cursor:pointer; animation:pulseAd 1.2s infinite; white-space:nowrap; }
+    .ad-cta:hover { background:#facc15; }
     @keyframes pulseAd { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.07);} }
     .blink { animation:blinkAd 1s steps(2,start) infinite; }
     @keyframes blinkAd { to { visibility:hidden; } }
@@ -88,19 +97,65 @@
     .ad-blocked .sh { font-size:26px; }
     .ad-blocked code { font-size:10px; color:var(--text-muted); word-break:break-all; }
     .ad-blocked small { color:var(--ok); font-weight:700; }
+    .ad-sticky .ad-blocked { flex-direction:row; gap:10px; border-radius:0; }
+    .ad-sticky .ad-blocked small, .ad-sticky .ad-blocked .sh { font-size:12px; }
     body.pihole .ad { background:transparent; box-shadow:none; border:none; }
     body.pihole .ad-body, body.pihole .ad-tag, body.pihole .ad-x { visibility:hidden; }
     body.pihole .ad-blocked { display:flex; }
     body.pihole .ad-sky, body.pihole .ad-box { min-height:120px; }
     body.pihole .ad-banner { min-height:60px; }
-    .ad-pop { position:fixed; right:18px; bottom:18px; z-index:80; width:260px; display:none; }
-    .ad-pop.show { display:block; animation:popIn .4s cubic-bezier(.34,1.56,.64,1); }
-    body.pihole .ad-pop { display:none !important; }
+    body.pihole .ad-sticky { min-height:44px; }
+
+    /* Anuncios dentro del contenido (tablet y teléfono) */
+    .inline-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .inline-pair .ad { width:100%; min-height:210px; }
+    @media (max-width:480px) { .ad-banner .ad-title { font-size:16px; } .inline-pair { gap:8px; } .inline-pair .ad-title { font-size:14px; } }
+    @media (min-width:1201px) { #stickyAd { display:none; } }
+
+    /* Dock fijo: ventanas emergentes + anuncio pegajoso + aviso de cookies */
+    #dock { position:fixed; left:0; right:0; bottom:0; z-index:90; display:flex; flex-direction:column; pointer-events:none; }
+    #popStack { display:flex; flex-direction:column; align-items:flex-end; gap:10px; padding:0 14px 10px; }
+    #popStack > *, #stickyAd, #cookieBar { pointer-events:auto; }
+    .ad-popc { width:300px; animation:popIn .4s cubic-bezier(.34,1.56,.64,1); }
     @keyframes popIn { from { transform:translateY(40px) scale(.8); opacity:0; } to { transform:none; opacity:1; } }
-    .ad-pop .ad-x { cursor:pointer; font-size:16px; opacity:1; background:rgba(0,0,0,.35); border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center; top:4px; right:4px; }
+    @media (max-width:600px) { #popStack { align-items:stretch; padding:0 8px 8px; gap:6px; } .ad-popc { width:100%; }
+      .ad-popc .ad-body { flex-direction:row; flex-wrap:nowrap; text-align:left; gap:10px; padding:20px 36px 10px 10px; }
+      .ad-popc .ad-emoji { font-size:28px; } .ad-popc .ad-title { font-size:13px; } .ad-popc .ad-sub { font-size:10px; } .ad-popc .ad-cta { font-size:11px; padding:6px 9px; }
+      .pbody { padding:22px 12px 10px; } .toast { bottom:auto; top:74px; } }
+    .pop-plain { background:var(--bg-panel); color:var(--text-main); border:1px solid var(--border-color); }
+    .pop-plain .ad-x { background:var(--bg-editor); color:var(--text-main); border:1px solid var(--border-color); }
+    .pbody { padding:26px 14px 12px; }
+    .pt { font-size:13.5px; margin-bottom:10px; }
+    .pbtns { display:flex; gap:8px; justify-content:flex-end; }
+    .real-x { position:absolute; left:6px; bottom:4px; z-index:3; font-size:9px; color:rgba(255,255,255,.7); background:none; border:none; cursor:pointer; text-decoration:underline; padding:2px; }
+
+    #cookieBar { display:none; background:var(--bg-panel); color:var(--text-main); border-top:2px solid var(--accent); box-shadow:0 -4px 18px var(--shadow); padding:12px 16px; gap:10px 16px; align-items:center; flex-wrap:wrap; font-size:13px; }
+    #cookieBar.show { display:flex; }
+    #cookieBar .ctext { flex:1 1 320px; line-height:1.5; }
+    #cookieBar .cnote { display:block; margin-top:2px; font-size:11.5px; color:var(--text-muted); }
+    .cbtns { display:flex; gap:8px; flex-wrap:wrap; }
+    .cbtn { font-size:13px; font-weight:600; padding:8px 14px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-editor); color:var(--text-main); cursor:pointer; }
+    .cbtn:hover { border-color:var(--accent); color:var(--accent); }
+    .cbtn.pri { background:var(--btn-primary-bg); color:var(--btn-primary-text); border-color:var(--btn-primary-bg); }
+    .cbtn.pri:hover { filter:brightness(1.07); color:var(--btn-primary-text); }
+    @media (max-width:600px) { #cookieBar { padding:10px 12px; } .cbtns { width:100%; } .cbtns .cbtn { flex:1 1 auto; padding:8px 8px; } }
+
+    /* Ventana modal (promoción y preferencias de cookies) */
+    #modalLayer { position:fixed; inset:0; z-index:120; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.6); padding:16px; }
+    #modalLayer.open { display:flex; }
+    .mbox { position:relative; background:var(--bg-panel); color:var(--text-main); border-radius:12px; max-width:430px; width:100%; max-height:90vh; overflow:auto; padding:24px 22px 20px; border:1px solid var(--border-color); box-shadow:0 20px 60px rgba(0,0,0,.5); animation:popIn .35s cubic-bezier(.34,1.56,.64,1); }
+    .mbox.promo { background:linear-gradient(135deg,#7c3aed,#ec4899); color:#fff; text-align:center; border:none; }
+    .mbox h3 { margin:6px 0 8px; font-size:20px; }
+    .mbox p { font-size:14px; margin:6px 0 14px; }
+    .mclose { position:absolute; top:8px; right:8px; border:none; border-radius:14px; background:rgba(0,0,0,.35); color:#fff; font-size:12px; padding:5px 10px; cursor:pointer; }
+    .mclose:disabled { opacity:.7; cursor:not-allowed; }
+    .ck-row { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--border-color); font-size:13.5px; }
+    .ck-row input { margin-top:4px; width:17px; height:17px; accent-color:var(--accent); }
+    .ck-row small { display:block; color:var(--text-muted); font-size:12px; }
+    .mbtns { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-top:14px; }
     @media (prefers-reduced-motion:reduce) { .ad-cta, .blink { animation:none; } }
 
-    /* ===== TARJETAS Y CONTENIDO ===== */
+    /* ===== TARJETAS Y CONTENIDO ===== *//* ===== TARJETAS Y CONTENIDO ===== */
     .card { background:var(--bg-panel); border:1px solid var(--border-color); border-radius:10px; padding:20px 24px; box-shadow:0 2px 8px var(--shadow); }
     .card h2 { margin:0 0 12px; font-size:21px; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--border-color); padding-bottom:10px; }
     .card h3 { margin:20px 0 6px; font-size:15px; color:var(--accent); }
@@ -137,8 +192,9 @@
     .tbl th, .tbl td { border:1px solid var(--border-color); padding:7px 9px; text-align:left; vertical-align:top; }
     .tbl th { background:var(--bg-editor); color:var(--text-muted); }
     .tbl-wrap { overflow-x:auto; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    @media (max-width:700px) { .grid-2 { grid-template-columns:1fr; } .hero h1 { font-size:24px; } .card { padding:16px; } }
+    .grid-2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; }
+    .grid-2 > *, .card, .mini { min-width:0; }
+    @media (max-width:700px) { .grid-2 { grid-template-columns:minmax(0,1fr); } .hero h1 { font-size:24px; } .card { padding:16px; } }
     .mini { background:var(--bg-editor); border:1px solid var(--border-color); border-radius:8px; padding:12px 14px; }
     .mini h4 { margin:0 0 6px; font-size:14px; color:var(--accent); }
     .mini p, .mini li { font-size:13px; }
@@ -153,7 +209,7 @@
     .diagram .acc { stroke:var(--accent); }
 
     /* Registro de consultas DNS */
-    .terminal { background:var(--code-bg); color:var(--code-text); border-radius:8px; padding:10px 12px; font-size:12px; min-height:150px; border:1px solid var(--border-color); overflow:hidden; }
+    .terminal { max-width:100%; background:var(--code-bg); color:var(--code-text); border-radius:8px; padding:10px 12px; font-size:12px; min-height:150px; border:1px solid var(--border-color); overflow:hidden; }
     .terminal .t-head { color:var(--code-muted); margin-bottom:6px; }
     .terminal .row { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .terminal .bl { color:#f87171; }
@@ -176,7 +232,7 @@
     footer a:hover { color:var(--accent); }
     .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(30px); background:var(--bg-panel); color:var(--text-main); border:1px solid var(--accent); padding:8px 14px; border-radius:8px; font-size:13px; opacity:0; pointer-events:none; transition:all .25s; z-index:200; box-shadow:0 6px 20px var(--shadow); }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-    @media print { .ad-col, .ad, .topbar, .toc, .ad-pop, .copy { display:none !important; } .page { display:block; } }
+    @media print { .ad-col, .ad, .topbar, .toc, #dock, #modalLayer, .copy { display:none !important; } .page { display:block; } }
   </style>
 </head>
 <body>
@@ -214,7 +270,7 @@
             <div class="badges"><span class="badge">⏱ 2–3 horas</span><span class="badge">💰 Desde ~US$ 150</span><span class="badge">🐧 Debian + Docker</span><span class="badge">Nivel: intermedio</span></div>
           </div>
           <div>
-            <p style="margin:0 0 6px;"><strong>Prueba esto 👆</strong> Pulsa el botón <em>Pi-hole</em> de arriba y mira cómo desaparecen los anuncios de los costados (todos son de mentira).</p>
+            <p style="margin:0 0 6px;"><strong>Prueba esto 👆</strong> Pulsa el botón <em>Pi-hole</em> de arriba y mira cómo desaparecen los anuncios (todos son de mentira). Puedes cerrarlos con la ✕… pero a veces aparecen más 😈. Sus botones llevan a sitios reales relacionados con la guía.</p>
             <div class="terminal mono" id="queryLog" aria-live="off"></div>
           </div>
         </div>
@@ -501,6 +557,7 @@ docker image prune -f</code></pre></div>
         <details class="faq"><summary>El contenedor no arranca: "port 53 already in use"</summary><div>En Ubuntu, <code>systemd-resolved</code> ocupa el puerto 53. Desactiva su "stub listener": edita <code>/etc/systemd/resolved.conf</code>, pon <code>DNSStubListener=no</code> y ejecuta <code>sudo systemctl restart systemd-resolved</code>. Verifica quién usa el puerto con <code>sudo ss -lntup | grep :53</code>.</div></details>
         <details class="faq"><summary>Una página o app dejó de funcionar</summary><div>Probablemente un dominio legítimo quedó bloqueado. En el panel, <em>Query Log</em>, busca el dominio bloqueado de ese momento y agrégalo a la lista blanca (<em>Allow</em>). Pasa seguido con enlaces de seguimiento de tiendas, correos y apps de bancos.</div></details>
         <details class="faq"><summary>Todavía veo anuncios en YouTube, Instagram o apps de TV</summary><div>Es un límite real: el bloqueo por DNS solo detiene anuncios que vienen de dominios separados. Los anuncios de YouTube, Instagram o Facebook se sirven desde los mismos dominios que el contenido, así que Pi-hole no puede distinguirlos. Para la web en el navegador, complementa con una extensión como uBlock Origin.</div></details>
+        <details class="faq"><summary>¿Por qué siguen saliendo los avisos de cookies?</summary><div>Esos avisos forman parte del código de cada sitio y se sirven desde su propio dominio, así que el DNS no puede quitarlos sin romper la página. En el navegador, uBlock Origin tiene listas de "molestias" (Annoyances) que ocultan los avisos de cookies.</div></details>
         <details class="faq"><summary>Algunos dispositivos se saltan Pi-hole</summary><div>Navegadores con "DNS seguro/DoH", Android con "DNS privado" y algunos Smart TV usan sus propios servidores DNS. Desactiva esas opciones en el dispositivo. Avanzado: en el router, redirige todo el tráfico al puerto 53 hacia el servidor.</div></details>
         <details class="faq"><summary>Se fue la luz y el servidor no volvió</summary><div>Revisa la opción de BIOS "Power On after AC loss" y comprueba el disco: <code>sudo systemctl status srv-nas.mount</code> y <code>docker ps</code>. Si ocurre seguido, un UPS pequeño lo soluciona.</div></details>
         <details class="faq"><summary>No veo el NAS desde Windows</summary><div>Usa la IP directamente (<code>\\192.168.1.10\nas</code>). Verifica que el firewall permite Samba, que el usuario está en el grupo <code>nas</code> y que ejecutaste <code>smbpasswd -a</code>. Revisa el log con <code>sudo journalctl -u smbd -n 50</code>.</div></details>
@@ -522,16 +579,30 @@ docker image prune -f</code></pre></div>
     <aside class="ad-col" id="adRight" aria-label="Publicidad simulada"></aside>
   </div>
 
-  <!-- Anuncio emergente simulado -->
-  <div class="ad ad-pop" id="adPop"></div>
+  <!-- Dock fijo: ventanas emergentes, anuncio pegajoso y aviso de cookies -->
+  <div id="dock">
+    <div id="popStack" aria-live="polite"></div>
+    <div id="stickyAd"></div>
+    <div id="cookieBar" role="dialog" aria-label="Aviso de cookies">
+      <div class="ctext"><strong>🍪 ¡Hola, galletitas!</strong> Esta página usa <b>2,847 cookies</b> (de mentira) para "mejorar tu experiencia" y venderla al mejor postor.
+        <span class="cnote">En realidad no usamos cookies de seguimiento: solo guardamos tu tema y tu checklist en tu navegador.</span></div>
+      <div class="cbtns">
+        <button type="button" class="cbtn" data-ck="none">Rechazar todas</button>
+        <button type="button" class="cbtn" data-cfg>Configurar</button>
+        <button type="button" class="cbtn pri" data-ck="all">Aceptar todas</button>
+      </div>
+    </div>
+  </div>
+  <div id="modalLayer" aria-hidden="false"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 
   <footer>
     <span>Guía hecha por <strong>FrancOS</strong> · Powered by FrancOS 2.1</span>
     <span>
       <a href="https://github.com/SimuladorCNC2D" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="mailto:francos.dev@outlook.com?subject=Gu%C3%ADa%20servidor%20casero">Contacto</a>
+      <a href="mailto:francos.dev@outlook.com?subject=Gu%C3%ADa%20servidor%20casero">Contacto</a> ·
+      <a href="#" id="cookiePrefs">Preferencias de cookies</a>
     </span>
-    <span style="flex-basis:100%;font-size:11px;">Todos los anuncios de esta página son simulados con fines demostrativos; las marcas, ofertas y dominios son ficticios. Las instrucciones se ofrecen tal cual: revisa cada comando antes de ejecutarlo, sobre todo los que formatean discos.</span>
+    <span style="flex-basis:100%;font-size:11px;">Todos los anuncios y ventanas emergentes de esta página son simulados con fines demostrativos; las marcas, ofertas y dominios son ficticios. Sus botones abren sitios reales (documentación y proyectos citados en la guía). El aviso de cookies también es una parodia: la página no usa cookies de seguimiento. Las instrucciones se ofrecen tal cual: revisa cada comando antes de ejecutarlo, sobre todo los que formatean discos.</span>
   </footer>
 
   <div class="toast" id="toast"></div>
@@ -556,43 +627,187 @@ docker image prune -f</code></pre></div>
       setTheme(store.get('francos_srv_theme') !== 'light');
 
       // ===== Anuncios simulados =====
-      var ADS = {
-        sky1: { cls: 'ad-sky', g: 'linear-gradient(160deg,#ef4444,#f59e0b)', e: '⚠️', t: '¡Tu PC tiene 37 virus!', s: 'Escaneo gratis (es mentira)', c: 'LIMPIAR YA', d: 'ads.superscan.example' },
-        sky2: { cls: 'ad-sky', g: 'linear-gradient(160deg,#7c3aed,#ec4899)', e: '📺', t: 'Smart TV 4K a RD$ 4,999', s: 'Solo HOY · últimas 3 unidades', c: 'COMPRAR', d: 'track.megaofertas.example' },
-        box1: { cls: 'ad-box', g: 'linear-gradient(160deg,#0ea5e9,#22c55e)', e: '💾', t: 'Descarga RAM gratis', s: '64 GB en 1 clic', c: 'DESCARGAR', d: 'cdn.freeram.example' },
-        box2: { cls: 'ad-box', g: 'linear-gradient(160deg,#f97316,#eab308)', e: '🤫', t: 'El truco que los técnicos odian', s: 'Número 7 te sorprenderá', c: 'VER MÁS', d: 'pixel.clickbait.example' },
-        sky3: { cls: 'ad-sky', g: 'linear-gradient(160deg,#14b8a6,#6366f1)', e: '💸', t: 'Gana desde casa', s: 'Sin experiencia · sin jefe · sin sentido', c: 'EMPEZAR', d: 'metrics.gananciafacil.example' },
-        sky4: { cls: 'ad-sky', g: 'linear-gradient(160deg,#db2777,#f43f5e)', e: '🔥', t: 'Mega Liquidación', s: '-90% en todo (menos lo que quieres)', c: '¡CORRE!', d: 'ads.liquidaciontotal.example' },
-        ban1: { cls: 'ad-banner', g: 'linear-gradient(90deg,#1d4ed8,#7c3aed,#db2777)', e: '🚀', t: 'SuperVPN Max: ¡navega 1000% más seguro!', s: 'Oferta de verano: 12 meses + 6 gratis', c: 'OBTENER OFERTA', d: 'banners.supervpn.example', blink: true },
-        ban2: { cls: 'ad-banner', g: 'linear-gradient(90deg,#059669,#0ea5e9)', e: '🛒', t: 'Envío gratis en tu primera compra', s: 'Cupón: GRATIS123 · aplica condiciones', c: 'USAR CUPÓN', d: 'ads.tiendaonline.example' }
+      var U = {
+        ph:'https://pi-hole.net/', jf:'https://jellyfin.org/', deb:'https://www.debian.org/distrib/netinst', omv:'https://www.openmediavault.org/',
+        gh:'https://github.com/SimuladorCNC2D', calc:'https://simuladorcnc2d.github.io/Calculadora-Laboral-y-Financiera-RD/', cnc:'https://simuladorcnc2d.github.io/',
+        ts:'https://tailscale.com/', dk:'https://docs.docker.com/get-started/', smb:'https://www.samba.org/', ubo:'https://ublockorigin.com/'
       };
+      var ADS = {
+        sky1: { cls:'ad-sky', g:'linear-gradient(160deg,#ef4444,#f59e0b)', e:'⚠️', t:'¡Tu PC tiene 37 virus!', s:'Escaneo gratis (es mentira)', c:'VER SOLUCIÓN', u:U.ph, d:'ads.superscan.example' },
+        sky2: { cls:'ad-sky', g:'linear-gradient(160deg,#7c3aed,#ec4899)', e:'📺', t:'Smart TV 4K a RD$ 4,999', s:'Mejor: monta tu propio Netflix', c:'VER CÓMO', u:U.jf, d:'track.megaofertas.example' },
+        box1: { cls:'ad-box', g:'linear-gradient(160deg,#0ea5e9,#22c55e)', e:'💾', t:'Descarga RAM gratis', s:'64 GB en 1 clic (mentira)', c:'DESCARGAR', u:U.deb, d:'cdn.freeram.example' },
+        box2: { cls:'ad-box', g:'linear-gradient(160deg,#f97316,#eab308)', e:'🤫', t:'El truco que los técnicos odian', s:'Un NAS en 5 minutos', c:'VER TRUCO', u:U.omv, d:'pixel.clickbait.example' },
+        sky3: { cls:'ad-sky', g:'linear-gradient(160deg,#14b8a6,#6366f1)', e:'💸', t:'Gana desde casa', s:'Sin experiencia · sin jefe · sin sentido', c:'EMPEZAR', u:U.gh, d:'metrics.gananciafacil.example' },
+        sky4: { cls:'ad-sky', g:'linear-gradient(160deg,#db2777,#f43f5e)', e:'🔥', t:'Mega Liquidación', s:'-90% en estrés: calcula tu sueldo neto', c:'CALCULAR', u:U.calc, d:'ads.liquidaciontotal.example' },
+        ban1: { cls:'ad-banner', g:'linear-gradient(90deg,#1d4ed8,#7c3aed,#db2777)', e:'🚀', t:'SuperVPN Max: ¡navega 1000% más seguro!', s:'Mejor: tu propia VPN gratis con Tailscale', c:'OBTENER OFERTA', u:U.ts, d:'banners.supervpn.example', blink:true },
+        ban2: { cls:'ad-banner', g:'linear-gradient(90deg,#059669,#0ea5e9)', e:'🛒', t:'Envío gratis en tu primera compra', s:'¿Programas CNC? Prueba el simulador de código G', c:'USAR CUPÓN', u:U.cnc, d:'ads.tiendaonline.example' },
+        ban3: { cls:'ad-banner', g:'linear-gradient(90deg,#b91c1c,#f97316)', e:'🛡️', t:'¿Cansado de tantos anuncios?', s:'Descubre el truco (ya lo estás leyendo)', c:'VER CÓMO', u:U.ph, d:'ads.cansado.example', blink:true },
+        ban4: { cls:'ad-banner', g:'linear-gradient(90deg,#0369a1,#6366f1)', e:'📦', t:'Contenedores sin dolor de cabeza', s:'Docker: instala, borra y repite', c:'APRENDER', u:U.dk, d:'cdn.contenedores.example' },
+        ban5: { cls:'ad-banner', g:'linear-gradient(90deg,#a21caf,#e11d48)', e:'🗄️', t:'Comparte archivos con toda la casa', s:'Samba: gratis y sin suscripción', c:'VER DOCS', u:U.smb, d:'ads.nubebarata.example' },
+        st1:  { cls:'ad-sticky', g:'linear-gradient(90deg,#f59e0b,#ef4444)', e:'📲', t:'Instala nuestra app (no existe)', s:'', c:'INSTALAR', u:U.gh, d:'app.noexiste.example' }
+      };
+      var EXTRAS = [
+        { g:'linear-gradient(135deg,#ef4444,#f97316)', e:'🔥', t:'Solo hoy: -70%', s:'En calculadoras de sueldo (es gratis)', c:'VER', u:U.calc },
+        { g:'linear-gradient(135deg,#0ea5e9,#6366f1)', e:'🧰', t:'¿Tu NAS ya hace backup?', s:'Sección 10 de esta guía', c:'IR AHORA', u:'#mant' },
+        { g:'linear-gradient(135deg,#10b981,#06b6d4)', e:'⚙️', t:'Simula tu código G en 2D', s:'Trayectorias y tiempos de mecanizado', c:'PROBAR', u:U.cnc },
+        { g:'linear-gradient(135deg,#7c3aed,#db2777)', e:'📡', t:'Tu WiFi va lento', s:'Culpa del DNS. A veces.', c:'DIAGNOSTICAR', u:'#fallas' }
+      ];
+      var POPS = [
+        { at:3500,  kind:'std', g:'linear-gradient(135deg,#f59e0b,#ef4444)', e:'🎉', t:'¡Eres el visitante 1,000,000!', s:'Reclama tu premio imaginario', c:'RECLAMAR', u:U.gh + '?tab=repositories' },
+        { at:8000,  kind:'notif' },
+        { at:13000, kind:'std', g:'linear-gradient(135deg,#2563eb,#06b6d4)', e:'⚙️', t:'Tu navegador está desactualizado', s:'(spoiler: no) Bloquea anuncios ahí también', c:'ACTUALIZAR', u:U.ubo },
+        { at:20000, kind:'modal' },
+        { at:28000, kind:'decoy', g:'linear-gradient(135deg,#16a34a,#84cc16)', e:'🚀', t:'¡Ganaste un viaje a la Luna!', s:'Solo hoy · cierra con cuidado', c:'RECLAMAR', u:U.cnc }
+      ];
+      function ext(u) { return /^https?:/.test(u); }
+      function cta(c, u) { return '<a class="ad-cta" href="' + u + '"' + (ext(u) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + c + '</a>'; }
       function adHtml(k) {
         var a = ADS[k];
         return '<div class="ad ' + a.cls + '" style="--g:' + a.g + '" data-ad data-dom="' + a.d + '">' +
-          '<span class="ad-tag">Anuncio simulado</span><span class="ad-x">✕</span>' +
+          '<span class="ad-tag">Anuncio simulado</span><button type="button" class="ad-x" aria-label="Cerrar anuncio" title="Cerrar">✕</button>' +
           '<div class="ad-body"><div class="ad-emoji">' + a.e + '</div>' +
-          '<div><div class="ad-title' + (a.blink ? ' blink' : '') + '">' + a.t + '</div><div class="ad-sub">' + a.s + '</div></div>' +
-          '<button type="button" class="ad-cta">' + a.c + '</button></div>' +
+          '<div><div class="ad-title' + (a.blink ? ' blink' : '') + '">' + a.t + '</div><div class="ad-sub">' + a.s + '</div></div>' + cta(a.c, a.u) + '</div>' +
           '<div class="ad-blocked"><span class="sh">🛡️</span><b>Anuncio bloqueado</b><code>' + a.d + '</code><small>→ 0.0.0.0</small></div></div>';
       }
       $('adLeft').innerHTML = adHtml('sky1') + adHtml('box1') + adHtml('sky3');
       $('adRight').innerHTML = adHtml('sky2') + adHtml('box2') + adHtml('sky4');
       $('adTop').innerHTML = adHtml('ban1');
       $('adMid').innerHTML = adHtml('ban2');
-      $('adPop').innerHTML =
-        '<span class="ad-tag">Anuncio simulado</span><span class="ad-x" id="popX">✕</span>' +
-        '<div class="ad-body" style="background:linear-gradient(135deg,#f59e0b,#ef4444);"><div class="ad-emoji">🎉</div>' +
-        '<div><div class="ad-title">¡Eres el visitante 1,000,000!</div><div class="ad-sub">Reclama tu premio imaginario</div></div>' +
-        '<button type="button" class="ad-cta">RECLAMAR</button></div>';
-      $('adPop').style.background = 'transparent';
-      setTimeout(function () { if (!document.body.classList.contains('pihole')) $('adPop').classList.add('show'); }, 6000);
-      $('popX').addEventListener('click', function () { $('adPop').classList.remove('show'); });
+
+      // Anuncios entre secciones cuando no caben los costados (teléfono y tablet)
+      var INLINE = [['plan', ['ban3']], ['so', ['box1', 'box2']], ['base', ['ban4']], ['docker', ['sky1', 'sky2']], ['pihole', ['ban5']], ['red', ['sky3', 'sky4']]];
+      function placeInline(narrow) {
+        Array.prototype.forEach.call(document.querySelectorAll('.ad-inline'), function (n) { n.parentNode.removeChild(n); });
+        if (!narrow) return;
+        INLINE.forEach(function (it) {
+          var sec = $(it[0]); if (!sec) return;
+          var w = document.createElement('div');
+          w.className = 'ad-inline' + (it[1].length > 1 ? ' inline-pair' : '');
+          w.innerHTML = it[1].map(adHtml).join('');
+          sec.parentNode.insertBefore(w, sec.nextSibling);
+        });
+      }
+      var mq = window.matchMedia('(max-width:1200px)');
+      placeInline(mq.matches);
+      var onMq = function (e) { placeInline(e.matches); };
+      if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+
+      // Anuncio pegajoso abajo (solo pantallas estrechas, por CSS)
+      setTimeout(function () { if (!$('stickyAd').innerHTML) { $('stickyAd').innerHTML = adHtml('st1'); fitPad(); } }, 3500);
+      function fitPad() { document.body.style.paddingBottom = ($('cookieBar').offsetHeight + $('stickyAd').offsetHeight) + 'px'; }
+      try { var ro = new ResizeObserver(fitPad); ro.observe($('cookieBar')); ro.observe($('stickyAd')); } catch (e) {}
+
+      // ===== Ventanas emergentes =====
+      var on = false, blocked = 0, popTimers = [], extraTimer = null, extrasSpawned = 0, promoOpen = false, promoTimer = null, modalLocked = false;
+      function stdPopInner(d, decoy) {
+        return '<span class="ad-tag">Anuncio simulado</span>' +
+          '<button type="button" class="ad-x' + (decoy ? ' decoy' : '') + '" aria-label="Cerrar anuncio" title="Cerrar">✕</button>' +
+          '<div class="ad-body"><div class="ad-emoji">' + d.e + '</div><div><div class="ad-title">' + d.t + '</div><div class="ad-sub">' + d.s + '</div></div>' + cta(d.c, d.u) + '</div>' +
+          (decoy ? '<button type="button" class="real-x">cerrar</button>' : '');
+      }
+      function addPop(d) {
+        if (on) return;
+        var el = document.createElement('div');
+        el.className = 'ad ad-popc' + (d.kind === 'notif' ? ' pop-plain' : '');
+        el.setAttribute('data-pop', '');
+        if (d.g) el.style.setProperty('--g', d.g);
+        if (d.kind === 'notif') {
+          el.innerHTML = '<span class="ad-tag" style="color:var(--text-muted)">Anuncio simulado</span><button type="button" class="ad-x" aria-label="Cerrar" title="Cerrar">✕</button>' +
+            '<div class="pbody"><div class="pt">🔔 <b>francos.example</b> quiere enviarte notificaciones</div>' +
+            '<div class="pbtns"><button type="button" class="cbtn" data-pa="no">Bloquear</button><button type="button" class="cbtn pri" data-pa="yes">Permitir</button></div></div>';
+        } else el.innerHTML = stdPopInner(d, d.kind === 'decoy');
+        var st = $('popStack'); st.appendChild(el);
+        while (st.children.length > (window.innerWidth <= 600 ? 2 : 3)) st.removeChild(st.firstChild);
+      }
+      function spawnExtra() {
+        if (on || extrasSpawned >= 6) return;
+        extrasSpawned++;
+        var d = EXTRAS[Math.floor(Math.random() * EXTRAS.length)];
+        addPop({ kind:'std', g:d.g, e:d.e, t:d.t, s:d.s, c:d.c, u:d.u });
+      }
+      function showPop(d) {
+        if (on) return;
+        if (d.kind === 'modal') openPromo(); else addPop(d);
+      }
+      function clearPopTimers() { popTimers.forEach(clearTimeout); popTimers = []; clearInterval(extraTimer); }
+      function schedulePops() {
+        clearPopTimers(); extrasSpawned = 0;
+        POPS.forEach(function (d) { popTimers.push(setTimeout(function () { showPop(d); }, d.at)); });
+        extraTimer = setInterval(function () { if (!on && $('popStack').children.length < 2) spawnExtra(); }, 30000);
+      }
+      function closeAd(ad) {
+        if (!ad || ad.classList.contains('closing')) return;
+        ad.classList.add('closing');
+        var isPop = ad.hasAttribute('data-pop');
+        setTimeout(function () { if (isPop) { if (ad.parentNode) ad.parentNode.removeChild(ad); } else ad.classList.add('closed'); }, 260);
+        // Cierras uno… y a veces aparece otro
+        if (!isPop && !on && Math.random() < 0.25) setTimeout(spawnExtra, 600);
+      }
+
+      // ===== Ventana modal =====
+      function openModal(html, cls) { $('mbox').className = 'mbox ' + (cls || ''); $('mbox').innerHTML = html; $('modalLayer').classList.add('open'); }
+      function closeModal(force) {
+        if (modalLocked && !force) { toast('Espera a que termine la cuenta regresiva 😈'); return; }
+        clearInterval(promoTimer); modalLocked = false; promoOpen = false;
+        $('modalLayer').classList.remove('open'); $('mbox').innerHTML = '';
+      }
+      function openPromo() {
+        if (on) return;
+        promoOpen = true; modalLocked = true;
+        openModal('<button type="button" class="mclose" id="mClose" disabled>Cerrar en 5</button>' +
+          '<div style="font-size:46px">🎁</div><h3>¡Espera! ¿Ya te vas?</h3>' +
+          '<p>Llévate gratis más guías y herramientas hechas por FrancOS. <small>(Anuncio simulado)</small></p>' + cta('SÍ, QUIERO MÁS GUÍAS', U.gh), 'promo');
+        var n = 5, b = $('mClose');
+        promoTimer = setInterval(function () {
+          n--;
+          if (n <= 0) { clearInterval(promoTimer); modalLocked = false; b.disabled = false; b.textContent = '✕ Cerrar'; }
+          else b.textContent = 'Cerrar en ' + n;
+        }, 1000);
+      }
+      $('modalLayer').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('modalLayer').classList.contains('open')) closeModal(); });
+
+      // ===== Aviso de cookies =====
+      function ckHide() { $('cookieBar').classList.remove('show'); fitPad(); }
+      function ckShow() { $('cookieBar').classList.add('show'); fitPad(); }
+      function openCookieConfig() {
+        openModal('<h3>🍪 Preferencias de cookies</h3>' +
+          '<div class="ck-row"><input type="checkbox" checked disabled><div><b>Necesarias</b><small>Guardan tu tema y tu checklist, solo en tu navegador.</small></div></div>' +
+          '<div class="ck-row"><input type="checkbox" id="ckA"><div><b>Analíticas</b><small>Contar visitas. Esta página no las usa.</small></div></div>' +
+          '<div class="ck-row"><input type="checkbox" id="ckP"><div><b>Publicidad</b><small>Los anuncios son falsos: no rastrean nada.</small></div></div>' +
+          '<div class="ck-row"><input type="checkbox" checked disabled><div><b>Galletas de chocolate</b><small>Obligatorias para el buen humor.</small></div></div>' +
+          '<div class="mbtns"><button type="button" class="cbtn" data-ck="none">Rechazar todas</button><button type="button" class="cbtn" data-ck="custom">Guardar preferencias</button><button type="button" class="cbtn pri" data-ck="all">Aceptar todas</button></div>');
+      }
+      if (!store.get('francos_srv_cookies')) setTimeout(ckShow, 1200);
+
+      // ===== Clics (cerrar, cookies, notificaciones) =====
       document.addEventListener('click', function (e) {
-        if (e.target.closest && e.target.closest('.ad-cta')) toast('Es un anuncio de mentira 😉 Pulsa "Pi-hole" arriba para bloquearlos.');
+        var t = e.target;
+        var x = t.closest && t.closest('.ad-x');
+        if (x) {
+          if (x.classList.contains('decoy')) { toast('¡Esa era la X falsa! 😅 La real es la chiquita de abajo'); return; }
+          closeAd(x.closest('.ad')); return;
+        }
+        var rx = t.closest && t.closest('.real-x'); if (rx) { closeAd(rx.closest('.ad')); return; }
+        var pa = t.closest && t.closest('[data-pa]');
+        if (pa) {
+          if (pa.dataset.pa === 'yes') toast('Tranquilo: no pedimos ningún permiso real 😉');
+          closeAd(pa.closest('.ad')); return;
+        }
+        var mc = t.closest && t.closest('#mClose'); if (mc) { closeModal(); return; }
+        var ck = t.closest && t.closest('[data-ck]');
+        if (ck) {
+          var v = ck.dataset.ck;
+          store.set('francos_srv_cookies', v); ckHide(); closeModal(true);
+          toast(v === 'all' ? 'Aceptaste todas 🍪 (igual, no usamos cookies de seguimiento)' : v === 'none' ? 'Rechazaste todas 👍' : 'Preferencias guardadas');
+          return;
+        }
+        var cfg = t.closest && t.closest('[data-cfg]'); if (cfg) { openCookieConfig(); return; }
+        var pf = t.closest && t.closest('#cookiePrefs'); if (pf) { e.preventDefault(); ckShow(); }
       });
 
       // ===== Pi-hole ON/OFF + registro DNS =====
-      var blocked = 0, on = false, logTimer = null, lines = [];
+      var logTimer = null, lines = [];
       var DOMS = [
         ['ads.trackerbox.example', 1], ['metrics.adnetwork.example', 1], ['github.com', 0], ['pixel.socialtrack.example', 1],
         ['debian.org', 0], ['cdn.popunder.example', 1], ['wikipedia.org', 0], ['telemetry.smarttv.example', 1],
@@ -611,6 +826,9 @@ docker image prune -f</code></pre></div>
         if (p[1]) { blocked++; $('blockedCount').textContent = blocked; }
         renderLog();
       }
+      function visibleAds() {
+        return Array.prototype.filter.call(document.querySelectorAll('[data-ad]:not(.closed)'), function (el) { return el.getClientRects().length > 0; });
+      }
       function setPihole(v) {
         on = v;
         document.body.classList.toggle('pihole', v);
@@ -618,16 +836,25 @@ docker image prune -f</code></pre></div>
         $('shieldTxt').textContent = v ? 'Pi-hole: ACTIVO' : 'Pi-hole: APAGADO';
         clearInterval(logTimer); lines = [];
         if (v) {
-          var n = document.querySelectorAll('[data-ad]').length;
-          blocked += n; $('blockedCount').textContent = blocked;
-          $('adPop').classList.remove('show');
+          clearPopTimers();
+          var n = visibleAds().length;
+          var pops = $('popStack').children.length + (promoOpen ? 1 : 0);
+          $('popStack').innerHTML = '';
+          if (promoOpen) closeModal(true);
+          blocked += n + pops; $('blockedCount').textContent = blocked;
           tick(); logTimer = setInterval(tick, 1100);
-          toast('🛡️ ' + n + ' anuncios bloqueados en esta página');
-        } else renderLog();
+          toast('🛡️ Bloqueados: ' + n + (n === 1 ? ' anuncio' : ' anuncios') + ' y ' + pops + (pops === 1 ? ' ventana' : ' ventanas') + '. El aviso de cookies no: es de la propia página.');
+        } else {
+          // Al apagar Pi-hole vuelven los anuncios (incluidos los que habías cerrado)
+          Array.prototype.forEach.call(document.querySelectorAll('.ad.closed, .ad.closing'), function (a) { a.classList.remove('closed', 'closing'); });
+          schedulePops();
+          renderLog();
+        }
         renderLog();
       }
       $('btnShield').addEventListener('click', function () { setPihole(!on); });
       renderLog();
+      schedulePops();
 
       // ===== Botones de copiar =====
       document.addEventListener('click', function (e) {

@@ -1,35 +1,34 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Servidor casero con mini PC: bloqueo de anuncios + NAS | FrancOS</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230f766e%22/%3E%3Crect x=%2212%22 y=%2216%22 width=%2240%22 height=%2216%22 rx=%224%22 fill=%22%230f172a%22/%3E%3Crect x=%2212%22 y=%2236%22 width=%2240%22 height=%2212%22 rx=%224%22 fill=%22%230f172a%22/%3E%3Ccircle cx=%2220%22 cy=%2224%22 r=%223%22 fill=%22%232dd4bf%22/%3E%3Ccircle cx=%2220%22 cy=%2242%22 r=%223%22 fill=%22%232dd4bf%22/%3E%3C/svg%3E">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#0f766e">
-  <meta name="description" content="Guía paso a paso para convertir un mini PC en un servidor casero: bloqueo de anuncios en toda la red con Pi-hole y almacenamiento en red (NAS) con Samba.">
-
-  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Telegram, LinkedIn).
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Servidor casero con mini PC: bloqueo de anuncios + NAS | FrancOS</title>
+<link href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230f766e%22/%3E%3Crect x=%2212%22 y=%2216%22 width=%2240%22 height=%2216%22 rx=%224%22 fill=%22%230f172a%22/%3E%3Crect x=%2212%22 y=%2236%22 width=%2240%22 height=%2212%22 rx=%224%22 fill=%22%230f172a%22/%3E%3Ccircle cx=%2220%22 cy=%2224%22 r=%223%22 fill=%22%232dd4bf%22/%3E%3Ccircle cx=%2220%22 cy=%2242%22 r=%223%22 fill=%22%232dd4bf%22/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="#0f766e" name="theme-color"/>
+<meta content="Guía paso a paso para convertir un mini PC en un servidor casero: bloqueo de anuncios en toda la red con Pi-hole y almacenamiento en red (NAS) con Samba." name="description"/>
+<!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Telegram, LinkedIn).
        preview.png (1200x630), favicon-32.png y apple-touch-icon.png van en la misma carpeta que este archivo.
        Si cambias el nombre del repositorio, actualiza las URLs de og:url y og:image. -->
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="FrancOS">
-  <meta property="og:locale" content="es_DO">
-  <meta property="og:title" content="Servidor casero con mini PC: Pi-hole + NAS">
-  <meta property="og:description" content="Bloquea anuncios en toda tu red y guarda tus archivos con un mini PC. Guía paso a paso con Debian, Docker, Pi-hole y Samba.">
-  <meta property="og:url" content="https://simuladorcnc2d.github.io/Servidor-Casero-Pihole-NAS/">
-  <meta property="og:image" content="https://simuladorcnc2d.github.io/Servidor-Casero-Pihole-NAS/preview.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Servidor casero con mini PC: Pi-hole y NAS, guía de FrancOS">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Servidor casero con mini PC: Pi-hole + NAS">
-  <meta name="twitter:description" content="Bloqueo de anuncios en toda tu red y almacenamiento en red con un mini PC. Paso a paso.">
-  <meta name="twitter:image" content="https://simuladorcnc2d.github.io/Servidor-Casero-Pihole-NAS/preview.png">
-
-  <style>
+<meta content="article" property="og:type"/>
+<meta content="FrancOS" property="og:site_name"/>
+<meta content="es_DO" property="og:locale"/>
+<meta content="Servidor casero con mini PC: Pi-hole + NAS" property="og:title"/>
+<meta content="Bloquea anuncios en toda tu red y guarda tus archivos con un mini PC. Guía paso a paso con Debian, Docker, Pi-hole y Samba." property="og:description"/>
+<meta content="https://simuladorcnc2d.github.io/Servidor-Casero-Pihole-NAS/" property="og:url"/>
+<meta content="https://simuladorcnc2d.github.io/Servidor-Casero-Pihole-NAS/preview.png" property="og:image"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Servidor casero con mini PC: Pi-hole y NAS, guía de FrancOS" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Servidor casero con mini PC: Pi-hole + NAS" name="twitter:title"/>
+<meta content="Bloqueo de anuncios en toda tu red y almacenamiento en red con un mini PC. Paso a paso." name="twitter:description"/>
+<meta content="https://simuladorcnc2d.github.io/Servidor-Casero-Pihole-NAS/preview.png" name="twitter:image"/>
+<style>
     :root {
       --bg-body:#f0f4f8; --bg-panel:#fff; --bg-editor:#f8fafc; --text-main:#1e293b; --text-muted:#64748b;
       --border-color:#cbd5e1; --shadow:rgba(0,0,0,.08); --accent:#0f766e; --accent-bright:#14b8a6;
@@ -56,6 +55,19 @@
     .brand .accent { color:var(--accent); }
     .pill { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:6px 12px; border-radius:20px; border:1px solid var(--border-color); background:var(--bg-editor); color:var(--text-main); cursor:pointer; transition:all .15s; }
     .pill:hover { border-color:var(--accent); color:var(--accent); }
+    .lang-sel { position:relative; display:inline-flex; align-items:center; padding:2px; height:32px; border-radius:20px; border:1px solid var(--border-color); background:var(--bg-editor); }
+    .lang-sel button { position:relative; z-index:1; width:36px; height:26px; padding:0; background:transparent; border:none; border-radius:16px; color:var(--text-muted); font:700 12px/1 inherit; font-family:inherit; cursor:pointer; transition:color .3s; }
+    .lang-sel button[aria-pressed="true"] { color:var(--btn-primary-text); }
+    .lang-sel .ls-slider { position:absolute; top:2px; left:2px; width:36px; height:26px; background:var(--accent); border-radius:16px; z-index:0; transition:transform .35s cubic-bezier(.34,1.2,.64,1); }
+    .lang-sel[data-lang="en"] .ls-slider { transform:translateX(36px); }
+    .theme-seg { position:relative; display:inline-flex; align-items:center; padding:2px; height:32px; border-radius:20px; border:1px solid var(--border-color); background:var(--bg-editor); transition:border-color .15s; }
+    .theme-seg:hover { border-color:var(--accent); }
+    .theme-seg button { position:relative; z-index:1; width:34px; height:26px; padding:0; display:grid; place-items:center; background:transparent; border:none; border-radius:16px; color:var(--text-muted); cursor:pointer; transition:color .3s; }
+    .theme-seg button[aria-pressed="true"] { color:var(--btn-primary-text); }
+    .theme-seg button svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .theme-seg .ts-slider { position:absolute; top:2px; left:2px; width:34px; height:26px; background:var(--accent); border-radius:16px; z-index:0; transform:translateX(34px); transition:transform .35s cubic-bezier(.34,1.2,.64,1), background .3s; }
+    .theme-seg[data-pref="light"] .ts-slider { transform:translateX(0); }
+    .theme-seg[data-pref="dark"] .ts-slider { transform:translateX(68px); }
     .shield-btn { border-color:var(--danger); color:var(--danger); }
     body.pihole .shield-btn { border-color:var(--ok); color:var(--ok); background:rgba(74,222,128,.1); }
     .counter { font-variant-numeric:tabular-nums; font-size:12px; color:var(--text-muted); }
@@ -236,158 +248,150 @@
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <div class="brand">🖥️ <span>Servidor casero <span class="accent">Pi-hole + NAS</span></span></div>
-    <span class="counter">Anuncios bloqueados: <b id="blockedCount">0</b></span>
-    <button class="pill shield-btn" id="btnShield" type="button" aria-pressed="false">🛡️ <span id="shieldTxt">Pi-hole: APAGADO</span></button>
-    <button class="pill" id="btnTheme" type="button">🌙 <span id="themeTxt">Modo día</span></button>
-  </header>
-
-  <div class="page">
-
-    <!-- ===== ANUNCIOS IZQUIERDA ===== -->
-    <aside class="ad-col" id="adLeft" aria-label="Publicidad simulada"></aside>
-
-    <main>
-
-      <!-- Banner superior -->
-      <div id="adTop"></div>
-
-      <!-- ===== HERO ===== -->
-      <section class="card hero">
-        <h1>Convierte un mini PC en un <span class="accent">servidor casero</span>: sin anuncios y con tu propia nube</h1>
-        <p class="lead">Una sola cajita del tamaño de un libro que bloquea anuncios y rastreadores en <strong>todos</strong> los dispositivos de tu casa (Pi-hole) y a la vez guarda y comparte tus archivos por la red (NAS con Samba).</p>
-        <div class="grid-2">
-          <div>
-            <p style="margin:0 0 6px;"><strong>Lo que vas a lograr</strong></p>
-            <ul>
-              <li>Teléfonos, TV y laptops sin anuncios en apps y webs (sin instalar nada en cada uno).</li>
-              <li>Una carpeta compartida accesible desde Windows, Android, Mac y Linux.</li>
-              <li>Consumo de unos pocos vatios, encendido 24/7.</li>
-              <li>Acceso remoto seguro desde fuera de casa (opcional).</li>
-            </ul>
-            <div class="badges"><span class="badge">⏱ 2–3 horas</span><span class="badge">💰 Desde ~US$ 150</span><span class="badge">🐧 Debian + Docker</span><span class="badge">Nivel: intermedio</span></div>
-          </div>
-          <div>
-            <p style="margin:0 0 6px;"><strong>Prueba esto 👆</strong> Pulsa el botón <em>Pi-hole</em> de arriba y mira cómo desaparecen los anuncios (todos son de mentira). Puedes cerrarlos con la ✕… pero a veces aparecen más 😈. Sus botones llevan a sitios reales relacionados con la guía.</p>
-            <div class="terminal mono" id="queryLog" aria-live="off"></div>
-          </div>
-        </div>
-      </section>
-
-      <nav class="toc" aria-label="Índice">
-        <a href="#plan">1 · Plan</a><a href="#hardware">2 · Hardware</a><a href="#so">3 · Sistema</a><a href="#base">4 · Base</a><a href="#docker">5 · Docker</a><a href="#pihole">6 · Pi-hole</a><a href="#red">7 · Router</a><a href="#nas">8 · NAS</a><a href="#extras">9 · Extras</a><a href="#mant">10 · Respaldos</a><a href="#fallas">11 · Problemas</a><a href="#check">Checklist</a>
-      </nav>
-
-      <!-- ===== 1. PLAN ===== -->
-      <section class="card" id="plan">
-        <h2><span class="num">1</span> Cómo funciona todo</h2>
-        <p>Pi-hole es un <strong>servidor DNS</strong>. Cada vez que un dispositivo quiere abrir una página, primero pregunta "¿cuál es la IP de este dominio?". Si el dominio está en una lista de anuncios o rastreadores, Pi-hole responde con una dirección vacía y el anuncio nunca se descarga. El NAS es independiente: es el mismo mini PC compartiendo una carpeta de sus discos por la red.</p>
-        <svg class="diagram" viewBox="0 0 800 230" role="img" aria-label="Diagrama de red: Internet, router, mini PC con Pi-hole y NAS, y dispositivos">
-          <rect class="box" x="10" y="85" width="100" height="56" rx="10"/><text x="60" y="118" text-anchor="middle">☁️ Internet</text>
-          <rect class="box" x="160" y="85" width="100" height="56" rx="10"/><text x="210" y="112" text-anchor="middle">Router</text><text class="sm" x="210" y="128" text-anchor="middle">192.168.1.1</text>
-          <rect class="hl" x="330" y="20" width="200" height="190" rx="12"/>
-          <text x="430" y="44" text-anchor="middle" style="font-weight:700">Mini PC (Debian)</text><text class="sm" x="430" y="60" text-anchor="middle">192.168.1.10 · IP fija</text>
-          <rect class="box" x="348" y="76" width="164" height="52" rx="8"/><text x="430" y="99" text-anchor="middle">🛡️ Pi-hole (DNS)</text><text class="sm" x="430" y="116" text-anchor="middle">Docker · puerto 53</text>
-          <rect class="box" x="348" y="142" width="164" height="52" rx="8"/><text x="430" y="165" text-anchor="middle">🗄️ NAS (Samba)</text><text class="sm" x="430" y="182" text-anchor="middle">/srv/nas · puerto 445</text>
-          <rect class="box" x="610" y="10" width="170" height="48" rx="8"/><text x="695" y="39" text-anchor="middle">📱 Teléfonos</text>
-          <rect class="box" x="610" y="91" width="170" height="48" rx="8"/><text x="695" y="120" text-anchor="middle">💻 PC / Laptop</text>
-          <rect class="box" x="610" y="172" width="170" height="48" rx="8"/><text x="695" y="201" text-anchor="middle">📺 Smart TV</text>
-          <path class="line" d="M110 113 H160"/><path class="line" d="M260 113 H330"/>
-          <path class="line acc" d="M530 113 H570 M570 34 V196 M570 34 H610 M570 115 H610 M570 196 H610"/>
-          <text class="sm" x="296" y="104" text-anchor="middle">DNS →</text>
-        </svg>
-        <p>El truco está en decirle al router que reparta la IP del mini PC como servidor DNS. Así todos los dispositivos consultan primero a Pi-hole sin configurarlos uno por uno.</p>
-        <div class="note warn"><strong>Ojo:</strong> si el mini PC se apaga, <em>nadie en la casa tendrá internet</em> (nadie podrá resolver nombres). Lo resolvemos en la sección 7 con un DNS de respaldo y con consejos para evitarlo.</div>
-      </section>
-
-      <!-- ===== 2. HARDWARE ===== -->
-      <section class="card" id="hardware">
-        <h2><span class="num">2</span> Qué necesitas</h2>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>Pieza</th><th>Recomendación</th><th>Por qué</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Mini PC</strong></td><td>Intel N100 / N95 / N150 (o un i3/i5 usado de 6ª–8ª gen.)</td><td>Gasta ~6–15 W, sobra potencia para DNS + Samba + extras.</td></tr>
-            <tr><td><strong>RAM</strong></td><td>8 GB (mínimo 4 GB)</td><td>Pi-hole usa poquísimo; la RAM extra sirve para caché y más servicios.</td></tr>
-            <tr><td><strong>Disco del sistema</strong></td><td>SSD 128–256 GB (suele venir incluido)</td><td>Arranque rápido y menos fallos que un HDD.</td></tr>
-            <tr><td><strong>Disco de datos</strong></td><td>HDD 2.5" o 3.5" de 1–4 TB en una caja USB 3.0 (con fuente propia si es 3.5")</td><td>Barato y con mucha capacidad. Si el mini PC tiene bahía SATA o segundo M.2, mejor.</td></tr>
-            <tr><td><strong>Segundo disco</strong></td><td>Otro disco del mismo tamaño o mayor</td><td>Para el respaldo (ver sección 10). Un solo disco no es respaldo.</td></tr>
-            <tr><td><strong>Cable de red</strong></td><td>Cat5e/Cat6 al router</td><td>Un servidor DNS por Wi-Fi es mala idea: usa cable.</td></tr>
-            <tr><td><strong>USB 8 GB+</strong></td><td>Cualquiera</td><td>Para instalar el sistema.</td></tr>
-            <tr><td><strong>UPS pequeño</strong> (opcional)</td><td>Regulador con batería de 600 VA o similar</td><td>Evita corrupción de discos en apagones y mantiene internet viva.</td></tr>
-          </tbody>
-        </table></div>
-        <div class="note"><strong>Precios:</strong> son rangos aproximados y cambian según la tienda y el país; revisa el precio actual antes de comprar. Un N100 con 8 GB y SSD suele rondar los US$ 120–180 nuevo.</div>
-        <div class="note warn"><strong>Importante:</strong> evita montar RAID por USB. Si quieres redundancia real, usa discos conectados por SATA/NVMe directo; si no, un respaldo periódico a un segundo disco es más simple y más seguro.</div>
-      </section>
-
-      <!-- Anuncio en medio del artículo -->
-      <div id="adMid"></div>
-
-      <!-- ===== 3. SISTEMA ===== -->
-      <section class="card" id="so">
-        <h2><span class="num">3</span> Instalar el sistema operativo</h2>
-        <p>Usaremos <strong>Debian 12 "Bookworm"</strong> (o la versión estable vigente): ligero, estable y sin sorpresas. Ubuntu Server también sirve, pero necesita un paso extra con el puerto 53 (ver sección 11).</p>
-        <ol>
-          <li>Descarga la imagen <em>netinst</em> de <a href="https://www.debian.org/distrib/netinst" target="_blank" rel="noopener">debian.org</a>.</li>
-          <li>Grábala en el USB con <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a> o Rufus (modo DD/imagen).</li>
-          <li>Entra a la BIOS del mini PC (suele ser <code>F2</code>, <code>Del</code> o <code>F7</code>) y:
-            <ul>
-              <li>Arranca desde el USB.</li>
-              <li>Activa <strong>"Restore on AC Power Loss" / "Power On after power failure"</strong> para que el servidor vuelva solo tras un apagón.</li>
-            </ul>
-          </li>
-          <li>En el instalador elige <em>Install</em> (modo texto) y conecta el cable de red.</li>
-          <li>Particiones: "Guided – use entire disk" sobre el <strong>SSD</strong>. No toques todavía el disco de datos (desconéctalo durante la instalación para no borrarlo por error).</li>
-          <li>En <em>Software selection</em> deja marcado <strong>solo</strong>: <code>SSH server</code> y <code>standard system utilities</code>. Sin entorno gráfico: no hace falta.</li>
-        </ol>
-        <p>Al terminar, reinicia, retira el USB y conecta el disco de datos. Anota la IP que mostró el sistema (o míralo en el router).</p>
-      </section>
-
-      <!-- ===== 4. BASE ===== -->
-      <section class="card" id="base">
-        <h2><span class="num">4</span> Preparar la base</h2>
-        <p>Desde tu PC, conéctate por SSH (en Windows 10/11 ya viene en PowerShell). Cambia el usuario y la IP por los tuyos:</p>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>ssh tuusuario@192.168.1.10</code></pre></div>
-        <h3>Actualizar e instalar herramientas</h3>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+<header class="topbar">
+<div class="brand" data-x="0">🖥️ <span>Servidor casero <span class="accent">Pi-hole + NAS</span></span></div><span >
+<span class="counter"><span id="blkLbl">Anuncios bloqueados:</span> <b id="blockedCount">0</b></span>
+</span><button aria-pressed="false" class="pill shield-btn"  id="btnShield" type="button">🛡️ <span id="shieldTxt">Pi-hole: APAGADO</span></button>
+<div class="lang-sel" id="langSel" role="group" data-lang="es" aria-label="Idioma"><span class="ls-slider"></span><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+<div aria-label="Tema: día, noche o automático" class="theme-seg" data-pref="auto" id="themeSeg" role="group">
+<span class="ts-slider"></span>
+<button aria-label="Día" aria-pressed="false" data-pref="light" title="Día" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+<button aria-label="Automático" aria-pressed="false" data-pref="auto" title="Automático" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="12" rx="2" width="18" x="3" y="4"></rect><path d="M8 20h8M12 16v4"></path></svg></button>
+<button aria-label="Noche" aria-pressed="false" data-pref="dark" title="Noche" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button>
+</div>
+</header>
+<div class="page">
+<!-- ===== ANUNCIOS IZQUIERDA ===== -->
+<aside aria-label="Publicidad simulada" class="ad-col" id="adLeft"></aside>
+<main>
+<!-- Banner superior -->
+<div id="adTop"></div>
+<!-- ===== HERO ===== -->
+<section class="card hero">
+<h1 data-x="3">Convierte un mini PC en un <span class="accent">servidor casero</span>: sin anuncios y con tu propia nube</h1>
+<p class="lead" data-x="4">Una sola cajita del tamaño de un libro que bloquea anuncios y rastreadores en <strong>todos</strong> los dispositivos de tu casa (Pi-hole) y a la vez guarda y comparte tus archivos por la red (NAS con Samba).</p>
+<div class="grid-2">
+<div>
+<p data-x="5" style="margin:0 0 6px;"><strong>Lo que vas a lograr</strong></p>
+<ul>
+<li data-x="6">Teléfonos, TV y laptops sin anuncios en apps y webs (sin instalar nada en cada uno).</li>
+<li data-x="7">Una carpeta compartida accesible desde Windows, Android, Mac y Linux.</li>
+<li data-x="8">Consumo de unos pocos vatios, encendido 24/7.</li>
+<li data-x="9">Acceso remoto seguro desde fuera de casa (opcional).</li>
+</ul>
+<div class="badges" data-x="10"><span class="badge">⏱ 2–3 horas</span><span class="badge">💰 Desde ~US$ 150</span><span class="badge">🐧 Debian + Docker</span><span class="badge">Nivel: intermedio</span></div>
+</div>
+<div>
+<p data-x="11" style="margin:0 0 6px;"><strong>Prueba esto 👆</strong> Pulsa el botón <em>Pi-hole</em> de arriba y mira cómo desaparecen los anuncios (todos son de mentira). Puedes cerrarlos con la ✕… pero a veces aparecen más 😈. Sus botones llevan a sitios reales relacionados con la guía.</p>
+<div aria-live="off" class="terminal mono" id="queryLog"></div>
+</div>
+</div>
+</section>
+<nav aria-label="Índice" class="toc" data-x="12">
+<a href="#plan">1 · Plan</a><a href="#hardware">2 · Hardware</a><a href="#so">3 · Sistema</a><a href="#base">4 · Base</a><a href="#docker">5 · Docker</a><a href="#pihole">6 · Pi-hole</a><a href="#red">7 · Router</a><a href="#nas">8 · NAS</a><a href="#extras">9 · Extras</a><a href="#mant">10 · Respaldos</a><a href="#fallas">11 · Problemas</a><a href="#check">Checklist</a>
+</nav>
+<!-- ===== 1. PLAN ===== -->
+<section class="card" id="plan">
+<h2 data-x="13"><span class="num">1</span> Cómo funciona todo</h2>
+<p data-x="14">Pi-hole es un <strong>servidor DNS</strong>. Cada vez que un dispositivo quiere abrir una página, primero pregunta "¿cuál es la IP de este dominio?". Si el dominio está en una lista de anuncios o rastreadores, Pi-hole responde con una dirección vacía y el anuncio nunca se descarga. El NAS es independiente: es el mismo mini PC compartiendo una carpeta de sus discos por la red.</p>
+<svg aria-label="Diagrama de red: Internet, router, mini PC con Pi-hole y NAS, y dispositivos" class="diagram" role="img" viewBox="0 0 800 230">
+<rect class="box" height="56" rx="10" width="100" x="10" y="85"></rect><text text-anchor="middle" x="60" y="118">☁️ Internet</text>
+<rect class="box" height="56" rx="10" width="100" x="160" y="85"></rect><text text-anchor="middle" x="210" y="112">Router</text><text class="sm" text-anchor="middle" x="210" y="128">192.168.1.1</text>
+<rect class="hl" height="190" rx="12" width="200" x="330" y="20"></rect>
+<text style="font-weight:700" text-anchor="middle" x="430" y="44">Mini PC (Debian)</text><text class="sm" text-anchor="middle" x="430" y="60">192.168.1.10 · IP fija</text>
+<rect class="box" height="52" rx="8" width="164" x="348" y="76"></rect><text text-anchor="middle" x="430" y="99">🛡️ Pi-hole (DNS)</text><text class="sm" text-anchor="middle" x="430" y="116">Docker · puerto 53</text>
+<rect class="box" height="52" rx="8" width="164" x="348" y="142"></rect><text text-anchor="middle" x="430" y="165">🗄️ NAS (Samba)</text><text class="sm" text-anchor="middle" x="430" y="182">/srv/nas · puerto 445</text>
+<rect class="box" height="48" rx="8" width="170" x="610" y="10"></rect><text text-anchor="middle" x="695" y="39">📱 Teléfonos</text>
+<rect class="box" height="48" rx="8" width="170" x="610" y="91"></rect><text text-anchor="middle" x="695" y="120">💻 PC / Laptop</text>
+<rect class="box" height="48" rx="8" width="170" x="610" y="172"></rect><text text-anchor="middle" x="695" y="201">📺 Smart TV</text>
+<path class="line" d="M110 113 H160"></path><path class="line" d="M260 113 H330"></path>
+<path class="line acc" d="M530 113 H570 M570 34 V196 M570 34 H610 M570 115 H610 M570 196 H610"></path>
+<text class="sm" text-anchor="middle" x="296" y="104">DNS →</text>
+</svg>
+<p data-x="15">El truco está en decirle al router que reparta la IP del mini PC como servidor DNS. Así todos los dispositivos consultan primero a Pi-hole sin configurarlos uno por uno.</p>
+<div class="note warn" data-x="16"><strong>Ojo:</strong> si el mini PC se apaga, <em>nadie en la casa tendrá internet</em> (nadie podrá resolver nombres). Lo resolvemos en la sección 7 con un DNS de respaldo y con consejos para evitarlo.</div>
+</section>
+<!-- ===== 2. HARDWARE ===== -->
+<section class="card" id="hardware">
+<h2 data-x="17"><span class="num">2</span> Qué necesitas</h2>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th data-x="18">Pieza</th><th data-x="19">Recomendación</th><th data-x="20">Por qué</th></tr></thead>
+<tbody>
+<tr><td data-x="21"><strong>Mini PC</strong></td><td data-x="22">Intel N100 / N95 / N150 (o un i3/i5 usado de 6ª–8ª gen.)</td><td data-x="23">Gasta ~6–15 W, sobra potencia para DNS + Samba + extras.</td></tr>
+<tr><td data-x="24"><strong>RAM</strong></td><td data-x="25">8 GB (mínimo 4 GB)</td><td data-x="26">Pi-hole usa poquísimo; la RAM extra sirve para caché y más servicios.</td></tr>
+<tr><td data-x="27"><strong>Disco del sistema</strong></td><td data-x="28">SSD 128–256 GB (suele venir incluido)</td><td data-x="29">Arranque rápido y menos fallos que un HDD.</td></tr>
+<tr><td data-x="30"><strong>Disco de datos</strong></td><td data-x="31">HDD 2.5" o 3.5" de 1–4 TB en una caja USB 3.0 (con fuente propia si es 3.5")</td><td data-x="32">Barato y con mucha capacidad. Si el mini PC tiene bahía SATA o segundo M.2, mejor.</td></tr>
+<tr><td data-x="33"><strong>Segundo disco</strong></td><td data-x="34">Otro disco del mismo tamaño o mayor</td><td data-x="35">Para el respaldo (ver sección 10). Un solo disco no es respaldo.</td></tr>
+<tr><td data-x="36"><strong>Cable de red</strong></td><td data-x="37">Cat5e/Cat6 al router</td><td data-x="38">Un servidor DNS por Wi-Fi es mala idea: usa cable.</td></tr>
+<tr><td data-x="39"><strong>USB 8 GB+</strong></td><td data-x="40">Cualquiera</td><td data-x="41">Para instalar el sistema.</td></tr>
+<tr><td data-x="42"><strong>UPS pequeño</strong> (opcional)</td><td data-x="43">Regulador con batería de 600 VA o similar</td><td data-x="44">Evita corrupción de discos en apagones y mantiene internet viva.</td></tr>
+</tbody>
+</table></div>
+<div class="note" data-x="45"><strong>Precios:</strong> son rangos aproximados y cambian según la tienda y el país; revisa el precio actual antes de comprar. Un N100 con 8 GB y SSD suele rondar los US$ 120–180 nuevo.</div>
+<div class="note warn" data-x="46"><strong>Importante:</strong> evita montar RAID por USB. Si quieres redundancia real, usa discos conectados por SATA/NVMe directo; si no, un respaldo periódico a un segundo disco es más simple y más seguro.</div>
+</section>
+<!-- Anuncio en medio del artículo -->
+<div id="adMid"></div>
+<!-- ===== 3. SISTEMA ===== -->
+<section class="card" id="so">
+<h2 data-x="47"><span class="num">3</span> Instalar el sistema operativo</h2>
+<p data-x="48">Usaremos <strong>Debian 12 "Bookworm"</strong> (o la versión estable vigente): ligero, estable y sin sorpresas. Ubuntu Server también sirve, pero necesita un paso extra con el puerto 53 (ver sección 11).</p>
+<ol>
+<li data-x="49">Descarga la imagen <em>netinst</em> de <a href="https://www.debian.org/distrib/netinst" rel="noopener" target="_blank">debian.org</a>.</li>
+<li data-x="50">Grábala en el USB con <a href="https://etcher.balena.io/" rel="noopener" target="_blank">balenaEtcher</a> o Rufus (modo DD/imagen).</li>
+<li><span data-x="51">Entra a la BIOS del mini PC (suele ser <code>F2</code>, <code>Del</code> o <code>F7</code>) y:
+            </span><ul>
+<li data-x="52">Arranca desde el USB.</li>
+<li data-x="53">Activa <strong>"Restore on AC Power Loss" / "Power On after power failure"</strong> para que el servidor vuelva solo tras un apagón.</li>
+</ul>
+</li>
+<li data-x="54">En el instalador elige <em>Install</em> (modo texto) y conecta el cable de red.</li>
+<li data-x="55">Particiones: "Guided – use entire disk" sobre el <strong>SSD</strong>. No toques todavía el disco de datos (desconéctalo durante la instalación para no borrarlo por error).</li>
+<li data-x="56">En <em>Software selection</em> deja marcado <strong>solo</strong>: <code>SSH server</code> y <code>standard system utilities</code>. Sin entorno gráfico: no hace falta.</li>
+</ol>
+<p data-x="57">Al terminar, reinicia, retira el USB y conecta el disco de datos. Anota la IP que mostró el sistema (o míralo en el router).</p>
+</section>
+<!-- ===== 4. BASE ===== -->
+<section class="card" id="base">
+<h2 data-x="58"><span class="num">4</span> Preparar la base</h2>
+<p data-x="59">Desde tu PC, conéctate por SSH (en Windows 10/11 ya viene en PowerShell). Cambia el usuario y la IP por los tuyos:</p>
+<div class="code"><button class="copy" data-x="60" type="button">Copiar</button><pre><code>ssh tuusuario@192.168.1.10</code></pre></div>
+<h3 data-x="61">Actualizar e instalar herramientas</h3>
+<div class="code"><button class="copy" data-x="62" type="button">Copiar</button><pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
 sudo apt install -y sudo curl git ufw smartmontools htop
 sudo timedatectl set-timezone America/Santo_Domingo</code></pre></div>
-        <p>Si tu usuario no tiene <code>sudo</code>, entra como root con <code>su -</code> y ejecuta <code>usermod -aG sudo tuusuario</code>; luego cierra sesión y vuelve a entrar.</p>
-        <h3>Reservar una IP fija (importante)</h3>
-        <p>El servidor DNS <strong>no puede cambiar de IP</strong>. La forma más limpia es una <em>reserva DHCP</em> en el router: busca la MAC del mini PC (<code>ip link</code>) y asígnale siempre <code>192.168.1.10</code> (o la que prefieras, fuera del rango dinámico). Así no tocas la configuración de red del sistema.</p>
-        <h3>Firewall básico</h3>
-        <p>Permite solo tu red local (ajusta el rango si tu router usa otro, por ejemplo <code>192.168.0.0/24</code>):</p>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>sudo ufw default deny incoming
+<p data-x="63">Si tu usuario no tiene <code>sudo</code>, entra como root con <code>su -</code> y ejecuta <code>usermod -aG sudo tuusuario</code>; luego cierra sesión y vuelve a entrar.</p>
+<h3 data-x="64">Reservar una IP fija (importante)</h3>
+<p data-x="65">El servidor DNS <strong>no puede cambiar de IP</strong>. La forma más limpia es una <em>reserva DHCP</em> en el router: busca la MAC del mini PC (<code>ip link</code>) y asígnale siempre <code>192.168.1.10</code> (o la que prefieras, fuera del rango dinámico). Así no tocas la configuración de red del sistema.</p>
+<h3 data-x="66">Firewall básico</h3>
+<p data-x="67">Permite solo tu red local (ajusta el rango si tu router usa otro, por ejemplo <code>192.168.0.0/24</code>):</p>
+<div class="code"><button class="copy" data-x="68" type="button">Copiar</button><pre><code>sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow from 192.168.1.0/24 to any port 22 proto tcp     <span class="cm"># SSH</span>
 sudo ufw allow from 192.168.1.0/24 to any port 53               <span class="cm"># DNS (TCP y UDP)</span>
 sudo ufw allow from 192.168.1.0/24 to any port 8080 proto tcp   <span class="cm"># Panel de Pi-hole</span>
 sudo ufw allow from 192.168.1.0/24 to any app Samba             <span class="cm"># se activa tras instalar Samba (sección 8)</span>
 sudo ufw enable</code></pre></div>
-        <div class="note warn"><strong>Ojo:</strong> el último <code>allow ... app Samba</code> dará error hasta que instales Samba. Puedes ejecutarlo después, en la sección 8.</div>
-        <div class="note warn"><strong>Aviso con Docker:</strong> Docker publica puertos saltándose UFW. Por eso nunca abras en el router ningún puerto hacia el servidor (nada de port-forwarding) y no expongas el panel a internet.</div>
-      </section>
-
-      <!-- ===== 5. DOCKER ===== -->
-      <section class="card" id="docker">
-        <h2><span class="num">5</span> Instalar Docker</h2>
-        <p>Docker aísla cada servicio en un contenedor: se instala, actualiza y borra sin ensuciar el sistema. Con el script oficial de conveniencia:</p>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>curl -fsSL https://get.docker.com | sudo sh
+<div class="note warn" data-x="69"><strong>Ojo:</strong> el último <code>allow ... app Samba</code> dará error hasta que instales Samba. Puedes ejecutarlo después, en la sección 8.</div>
+<div class="note warn" data-x="70"><strong>Aviso con Docker:</strong> Docker publica puertos saltándose UFW. Por eso nunca abras en el router ningún puerto hacia el servidor (nada de port-forwarding) y no expongas el panel a internet.</div>
+</section>
+<!-- ===== 5. DOCKER ===== -->
+<section class="card" id="docker">
+<h2 data-x="71"><span class="num">5</span> Instalar Docker</h2>
+<p data-x="72">Docker aísla cada servicio en un contenedor: se instala, actualiza y borra sin ensuciar el sistema. Con el script oficial de conveniencia:</p>
+<div class="code"><button class="copy" data-x="73" type="button">Copiar</button><pre><code>curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER
 <span class="cm"># cierra la sesión SSH y vuelve a entrar para aplicar el grupo</span>
 docker run --rm hello-world</code></pre></div>
-        <p>Si ves el mensaje "Hello from Docker!", todo está listo. (Si prefieres instalar desde el repositorio apt de Docker, sigue la <a href="https://docs.docker.com/engine/install/debian/" target="_blank" rel="noopener">guía oficial</a>.)</p>
-      </section>
-
-      <!-- ===== 6. PIHOLE ===== -->
-      <section class="card" id="pihole">
-        <h2><span class="num">6</span> Instalar Pi-hole</h2>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>mkdir -p ~/pihole &amp;&amp; cd ~/pihole
+<p data-x="74">Si ves el mensaje "Hello from Docker!", todo está listo. (Si prefieres instalar desde el repositorio apt de Docker, sigue la <a href="https://docs.docker.com/engine/install/debian/" rel="noopener" target="_blank">guía oficial</a>.)</p>
+</section>
+<!-- ===== 6. PIHOLE ===== -->
+<section class="card" id="pihole">
+<h2 data-x="75"><span class="num">6</span> Instalar Pi-hole</h2>
+<div class="code"><button class="copy" data-x="76" type="button">Copiar</button><pre><code>mkdir -p ~/pihole &amp;&amp; cd ~/pihole
 nano docker-compose.yml</code></pre></div>
-        <p>Pega este archivo. Cambia la contraseña del panel:</p>
-        <div class="code"><span class="fname">~/pihole/docker-compose.yml</span><button class="copy" type="button">Copiar</button><pre><code>services:
+<p data-x="77">Pega este archivo. Cambia la contraseña del panel:</p>
+<div class="code"><span data-x="78"><span class="fname">~/pihole/docker-compose.yml</span></span><button class="copy" data-x="79" type="button">Copiar</button><pre><code>services:
   pihole:
     container_name: pihole
     image: pihole/pihole:latest
@@ -402,79 +406,75 @@ nano docker-compose.yml</code></pre></div>
     volumes:
       - "./etc-pihole:/etc/pihole"
     restart: unless-stopped</code></pre></div>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>docker compose up -d
+<div class="code"><button class="copy" data-x="80" type="button">Copiar</button><pre><code>docker compose up -d
 docker logs -f pihole       <span class="cm"># Ctrl+C para salir</span></code></pre></div>
-        <p>Abre en el navegador <code>http://192.168.1.10:8080/admin</code> e inicia sesión con la clave que pusiste. Para cambiarla después:</p>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>docker exec -it pihole pihole setpassword</code></pre></div>
-        <h3>Prueba antes de tocar el router</h3>
-        <p>Desde tu PC, pregunta directamente a Pi-hole (en Windows, <code>nslookup</code> viene incluido):</p>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>nslookup github.com 192.168.1.10         <span class="cm"># debe responder con una IP real</span>
+<p data-x="81">Abre en el navegador <code>http://192.168.1.10:8080/admin</code> e inicia sesión con la clave que pusiste. Para cambiarla después:</p>
+<div class="code"><button class="copy" data-x="82" type="button">Copiar</button><pre><code>docker exec -it pihole pihole setpassword</code></pre></div>
+<h3 data-x="83">Prueba antes de tocar el router</h3>
+<p data-x="84">Desde tu PC, pregunta directamente a Pi-hole (en Windows, <code>nslookup</code> viene incluido):</p>
+<div class="code"><button class="copy" data-x="85" type="button">Copiar</button><pre><code>nslookup github.com 192.168.1.10         <span class="cm"># debe responder con una IP real</span>
 nslookup doubleclick.net 192.168.1.10    <span class="cm"># debe responder 0.0.0.0 (bloqueado)</span></code></pre></div>
-        <div class="note"><strong>Listas:</strong> Pi-hole trae una lista básica por defecto. En <em>Lists</em> del panel puedes añadir más (por ejemplo, las de <em>StevenBlack</em> u <em>OISD</em>). Empieza con pocas: más listas = más falsos positivos que romperán páginas legítimas.</div>
-        <div class="note"><strong>v5 vs v6:</strong> estas variables corresponden a Pi-hole v6 (imagen actual). Si usas un tutorial antiguo con <code>WEBPASSWORD</code> o <code>DNSMASQ_LISTENING</code>, son de la v5 y ya no aplican.</div>
-      </section>
-
-      <!-- ===== 7. ROUTER ===== -->
-      <section class="card" id="red">
-        <h2><span class="num">7</span> Apuntar tu red a Pi-hole</h2>
-        <p>Entra al panel de tu router (normalmente <code>192.168.1.1</code>) y busca <em>DHCP</em> / <em>LAN</em> / <em>Servidor DNS</em>. Hay dos caminos:</p>
-        <div class="grid-2">
-          <div class="mini">
-            <h4>Opción A · DNS en el DHCP del router (recomendada)</h4>
-            <ul>
-              <li>DNS primario: <code>192.168.1.10</code> (el mini PC).</li>
-              <li>DNS secundario: <strong>déjalo vacío</strong> si quieres bloqueo total, o pon <code>1.1.1.1</code> como salvavidas.</li>
-              <li>Reinicia el Wi-Fi de tus dispositivos para que tomen el DNS nuevo.</li>
-            </ul>
-          </div>
-          <div class="mini">
-            <h4>Opción B · Pi-hole como DHCP</h4>
-            <ul>
-              <li>Para routers que no dejan cambiar el DNS (común en equipos de operadora).</li>
-              <li>Desactiva el DHCP del router y activa el de Pi-hole en <em>Settings → DHCP</em>.</li>
-              <li>Requiere añadir <code>cap_add: [NET_ADMIN]</code> y el puerto <code>67/udp</code> al compose (o usar <code>network_mode: host</code>).</li>
-            </ul>
-          </div>
-        </div>
-        <div class="note warn"><strong>Sobre el DNS secundario:</strong> si pones uno público, algunos dispositivos lo usarán al azar y se colarán anuncios. Si no pones ninguno y el servidor se cae, se cae el internet de la casa. Elige según lo que te moleste más; con UPS y buen mantenimiento el servidor casi nunca falla.</div>
-        <div class="note warn"><strong>IPv6:</strong> si tu router reparte DNS por IPv6, los dispositivos pueden saltarse Pi-hole. Desactiva el DNS IPv6 en el router o apúntalo también al servidor.</div>
-        <h3>Comprobar</h3>
-        <p>En un teléfono con Wi-Fi, abre <a href="https://d3ward.github.io/toolz/adblock.html" target="_blank" rel="noopener">esta prueba de bloqueo</a> o simplemente observa el panel de Pi-hole: deberían aparecer consultas de todos los dispositivos.</p>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>nslookup ads.google.com          <span class="cm"># sin indicar servidor: debe usar Pi-hole y salir 0.0.0.0</span></code></pre></div>
-        <div class="note"><strong>Android:</strong> desactiva "DNS privado" (Ajustes → Red → DNS privado → Desactivado/Automático), porque puede saltarse Pi-hole.</div>
-      </section>
-
-      <!-- ===== 8. NAS ===== -->
-      <section class="card" id="nas">
-        <h2><span class="num">8</span> Montar el NAS con Samba</h2>
-        <h3>8.1 Preparar el disco de datos</h3>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>lsblk -f          <span class="cm"># identifica el disco (p. ej. sdb) y su partición</span></code></pre></div>
-        <div class="note danger"><strong>Cuidado:</strong> el siguiente comando <em>borra todo</em> lo que haya en la partición. Verifica dos veces que <code>/dev/sdb1</code> es el disco de datos y no el del sistema.</div>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code><span class="cm"># Solo si el disco es nuevo o quieres borrarlo:</span>
+<div class="note" data-x="86"><strong>Listas:</strong> Pi-hole trae una lista básica por defecto. En <em>Lists</em> del panel puedes añadir más (por ejemplo, las de <em>StevenBlack</em> u <em>OISD</em>). Empieza con pocas: más listas = más falsos positivos que romperán páginas legítimas.</div>
+<div class="note" data-x="87"><strong>v5 vs v6:</strong> estas variables corresponden a Pi-hole v6 (imagen actual). Si usas un tutorial antiguo con <code>WEBPASSWORD</code> o <code>DNSMASQ_LISTENING</code>, son de la v5 y ya no aplican.</div>
+</section>
+<!-- ===== 7. ROUTER ===== -->
+<section class="card" id="red">
+<h2 data-x="88"><span class="num">7</span> Apuntar tu red a Pi-hole</h2>
+<p data-x="89">Entra al panel de tu router (normalmente <code>192.168.1.1</code>) y busca <em>DHCP</em> / <em>LAN</em> / <em>Servidor DNS</em>. Hay dos caminos:</p>
+<div class="grid-2">
+<div class="mini">
+<h4 data-x="90">Opción A · DNS en el DHCP del router (recomendada)</h4>
+<ul>
+<li data-x="91">DNS primario: <code>192.168.1.10</code> (el mini PC).</li>
+<li data-x="92">DNS secundario: <strong>déjalo vacío</strong> si quieres bloqueo total, o pon <code>1.1.1.1</code> como salvavidas.</li>
+<li data-x="93">Reinicia el Wi-Fi de tus dispositivos para que tomen el DNS nuevo.</li>
+</ul>
+</div>
+<div class="mini">
+<h4 data-x="94">Opción B · Pi-hole como DHCP</h4>
+<ul>
+<li data-x="95">Para routers que no dejan cambiar el DNS (común en equipos de operadora).</li>
+<li data-x="96">Desactiva el DHCP del router y activa el de Pi-hole en <em>Settings → DHCP</em>.</li>
+<li data-x="97">Requiere añadir <code>cap_add: [NET_ADMIN]</code> y el puerto <code>67/udp</code> al compose (o usar <code>network_mode: host</code>).</li>
+</ul>
+</div>
+</div>
+<div class="note warn" data-x="98"><strong>Sobre el DNS secundario:</strong> si pones uno público, algunos dispositivos lo usarán al azar y se colarán anuncios. Si no pones ninguno y el servidor se cae, se cae el internet de la casa. Elige según lo que te moleste más; con UPS y buen mantenimiento el servidor casi nunca falla.</div>
+<div class="note warn" data-x="99"><strong>IPv6:</strong> si tu router reparte DNS por IPv6, los dispositivos pueden saltarse Pi-hole. Desactiva el DNS IPv6 en el router o apúntalo también al servidor.</div>
+<h3 data-x="100">Comprobar</h3>
+<p data-x="101">En un teléfono con Wi-Fi, abre <a href="https://d3ward.github.io/toolz/adblock.html" rel="noopener" target="_blank">esta prueba de bloqueo</a> o simplemente observa el panel de Pi-hole: deberían aparecer consultas de todos los dispositivos.</p>
+<div class="code"><button class="copy" data-x="102" type="button">Copiar</button><pre><code>nslookup ads.google.com          <span class="cm"># sin indicar servidor: debe usar Pi-hole y salir 0.0.0.0</span></code></pre></div>
+<div class="note" data-x="103"><strong>Android:</strong> desactiva "DNS privado" (Ajustes → Red → DNS privado → Desactivado/Automático), porque puede saltarse Pi-hole.</div>
+</section>
+<!-- ===== 8. NAS ===== -->
+<section class="card" id="nas">
+<h2 data-x="104"><span class="num">8</span> Montar el NAS con Samba</h2>
+<h3 data-x="105">8.1 Preparar el disco de datos</h3>
+<div class="code"><button class="copy" data-x="106" type="button">Copiar</button><pre><code>lsblk -f          <span class="cm"># identifica el disco (p. ej. sdb) y su partición</span></code></pre></div>
+<div class="note danger" data-x="107"><strong>Cuidado:</strong> el siguiente comando <em>borra todo</em> lo que haya en la partición. Verifica dos veces que <code>/dev/sdb1</code> es el disco de datos y no el del sistema.</div>
+<div class="code"><button class="copy" data-x="108" type="button">Copiar</button><pre><code><span class="cm"># Solo si el disco es nuevo o quieres borrarlo:</span>
 sudo parted /dev/sdb --script mklabel gpt mkpart datos ext4 0% 100%
 sudo mkfs.ext4 -L datos /dev/sdb1
 
 sudo mkdir -p /srv/nas
 sudo blkid /dev/sdb1          <span class="cm"># copia el UUID</span></code></pre></div>
-        <p>Agrega el montaje automático (reemplaza el UUID):</p>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>echo 'UUID=PEGA-AQUI-EL-UUID /srv/nas ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+<p data-x="109">Agrega el montaje automático (reemplaza el UUID):</p>
+<div class="code"><button class="copy" data-x="110" type="button">Copiar</button><pre><code>echo 'UUID=PEGA-AQUI-EL-UUID /srv/nas ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
 sudo systemctl daemon-reload
 sudo mount -a
 df -h /srv/nas</code></pre></div>
-        <p><code>nofail</code> evita que el servidor se quede colgado en el arranque si el disco no está conectado.</p>
-
-        <h3>8.2 Usuarios y permisos</h3>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>sudo groupadd nas
+<p data-x="111"><code>nofail</code> evita que el servidor se quede colgado en el arranque si el disco no está conectado.</p>
+<h3 data-x="112">8.2 Usuarios y permisos</h3>
+<div class="code"><button class="copy" data-x="113" type="button">Copiar</button><pre><code>sudo groupadd nas
 sudo usermod -aG nas $USER
 sudo chgrp -R nas /srv/nas
 sudo chmod -R 2775 /srv/nas</code></pre></div>
-
-        <h3>8.3 Instalar y configurar Samba</h3>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>sudo apt install -y samba
+<h3 data-x="114">8.3 Instalar y configurar Samba</h3>
+<div class="code"><button class="copy" data-x="115" type="button">Copiar</button><pre><code>sudo apt install -y samba
 sudo smbpasswd -a $USER        <span class="cm"># clave para acceder por red (puede ser distinta a la de SSH)</span>
 sudo nano /etc/samba/smb.conf</code></pre></div>
-        <p>Añade esto <strong>al final</strong> del archivo:</p>
-        <div class="code"><span class="fname">/etc/samba/smb.conf</span><button class="copy" type="button">Copiar</button><pre><code>[nas]
+<p data-x="116">Añade esto <strong>al final</strong> del archivo:</p>
+<div class="code"><span data-x="117"><span class="fname">/etc/samba/smb.conf</span></span><button class="copy" data-x="118" type="button">Copiar</button><pre><code>[nas]
    path = /srv/nas
    browseable = yes
    read only = no
@@ -482,132 +482,120 @@ sudo nano /etc/samba/smb.conf</code></pre></div>
    create mask = 0664
    directory mask = 0775
    force group = nas</code></pre></div>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>testparm -s                                   <span class="cm"># valida la configuración</span>
+<div class="code"><button class="copy" data-x="119" type="button">Copiar</button><pre><code>testparm -s                                   <span class="cm"># valida la configuración</span>
 sudo systemctl restart smbd
 sudo ufw allow from 192.168.1.0/24 to any app Samba</code></pre></div>
-
-        <h3>8.4 Conectarte desde tus dispositivos</h3>
-        <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>Sistema</th><th>Cómo</th></tr></thead>
-          <tbody>
-            <tr><td>Windows</td><td>Explorador → barra de direcciones: <code>\\192.168.1.10\nas</code>. Clic derecho → "Conectar a unidad de red" para dejarlo fijo.</td></tr>
-            <tr><td>macOS</td><td>Finder → Ir → Conectarse al servidor: <code>smb://192.168.1.10/nas</code></td></tr>
-            <tr><td>Linux</td><td>Archivos → Otras ubicaciones: <code>smb://192.168.1.10/nas</code></td></tr>
-            <tr><td>Android</td><td>Apps como <em>Solid Explorer</em>, <em>CX File Explorer</em> o <em>VLC</em> (para ver videos directo del NAS) con protocolo SMB.</td></tr>
-            <tr><td>Smart TV / Kodi</td><td>Agrega una fuente SMB con la IP del servidor.</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="note"><strong>¿Prefieres una interfaz web?</strong> <a href="https://www.openmediavault.org/" target="_blank" rel="noopener">OpenMediaVault</a> (basado en Debian) gestiona discos, usuarios y Samba desde el navegador. Puedes instalarlo y luego correr Pi-hole en Docker encima. Esta guía usa Samba "a mano" porque es más ligera y la entiendes de principio a fin.</div>
-      </section>
-
-      <!-- ===== 9. EXTRAS ===== -->
-      <section class="card" id="extras">
-        <h2><span class="num">9</span> Extras útiles (opcionales)</h2>
-        <div class="grid-2">
-          <div class="mini">
-            <h4>🌐 Acceso remoto con Tailscale</h4>
-            <p>VPN sencilla sin abrir puertos en el router. Te permite entrar al NAS y usar tu Pi-hole desde el celular fuera de casa.</p>
-            <div class="code"><button class="copy" type="button">Copiar</button><pre><code>curl -fsSL https://tailscale.com/install.sh | sh
+<h3 data-x="120">8.4 Conectarte desde tus dispositivos</h3>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th data-x="121">Sistema</th><th data-x="122">Cómo</th></tr></thead>
+<tbody>
+<tr><td data-x="123">Windows</td><td data-x="124">Explorador → barra de direcciones: <code>\\192.168.1.10\nas</code>. Clic derecho → "Conectar a unidad de red" para dejarlo fijo.</td></tr>
+<tr><td data-x="125">macOS</td><td data-x="126">Finder → Ir → Conectarse al servidor: <code>smb://192.168.1.10/nas</code></td></tr>
+<tr><td data-x="127">Linux</td><td data-x="128">Archivos → Otras ubicaciones: <code>smb://192.168.1.10/nas</code></td></tr>
+<tr><td data-x="129">Android</td><td data-x="130">Apps como <em>Solid Explorer</em>, <em>CX File Explorer</em> o <em>VLC</em> (para ver videos directo del NAS) con protocolo SMB.</td></tr>
+<tr><td data-x="131">Smart TV / Kodi</td><td data-x="132">Agrega una fuente SMB con la IP del servidor.</td></tr>
+</tbody>
+</table></div>
+<div class="note" data-x="133"><strong>¿Prefieres una interfaz web?</strong> <a href="https://www.openmediavault.org/" rel="noopener" target="_blank">OpenMediaVault</a> (basado en Debian) gestiona discos, usuarios y Samba desde el navegador. Puedes instalarlo y luego correr Pi-hole en Docker encima. Esta guía usa Samba "a mano" porque es más ligera y la entiendes de principio a fin.</div>
+</section>
+<!-- ===== 9. EXTRAS ===== -->
+<section class="card" id="extras">
+<h2 data-x="134"><span class="num">9</span> Extras útiles (opcionales)</h2>
+<div class="grid-2">
+<div class="mini">
+<h4 data-x="135">🌐 Acceso remoto con Tailscale</h4>
+<p data-x="136">VPN sencilla sin abrir puertos en el router. Te permite entrar al NAS y usar tu Pi-hole desde el celular fuera de casa.</p>
+<div class="code"><button class="copy" data-x="137" type="button">Copiar</button><pre><code>curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up</code></pre></div>
-            <p>Luego, en la consola de Tailscale, define la IP del servidor como DNS de tu red para llevar el bloqueo contigo.</p>
-          </div>
-          <div class="mini">
-            <h4>🎬 Jellyfin (tu Netflix casero)</h4>
-            <p>Servidor multimedia que lee las carpetas del NAS (películas, series, música) y las reproduce en cualquier dispositivo. Corre en Docker igual que Pi-hole.</p>
-            <ul><li>Con el N100 puede hacer transcodificación por hardware (Quick Sync).</li></ul>
-          </div>
-          <div class="mini">
-            <h4>🔒 Unbound (DNS recursivo propio)</h4>
-            <p>En vez de preguntar a Google/Cloudflare, Pi-hole puede resolver directamente desde los servidores raíz: más privacidad, un poco más de latencia la primera vez.</p>
-          </div>
-          <div class="mini">
-            <h4>☁️ Nextcloud / Syncthing</h4>
-            <p>Si quieres sincronizar fotos del celular o carpetas entre dispositivos. Syncthing es más ligero; Nextcloud ofrece una "nube" completa.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== 10. MANTENIMIENTO ===== -->
-      <section class="card" id="mant">
-        <h2><span class="num">10</span> Respaldos y mantenimiento</h2>
-        <div class="note danger"><strong>Regla 3-2-1:</strong> 3 copias de tus datos, en 2 tipos de medios distintos, con 1 fuera de casa. Un NAS <em>no es</em> un respaldo: si borras un archivo por error o un virus cifra la carpeta, se pierde en todos lados.</div>
-        <h3>Respaldo automático a un segundo disco</h3>
-        <p>Conecta el disco de respaldo, móntalo en <code>/mnt/backup</code> (igual que en 8.1) y programa una copia nocturna:</p>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>sudo crontab -e
+<p data-x="138">Luego, en la consola de Tailscale, define la IP del servidor como DNS de tu red para llevar el bloqueo contigo.</p>
+</div>
+<div class="mini">
+<h4 data-x="139">🎬 Jellyfin (tu Netflix casero)</h4>
+<p data-x="140">Servidor multimedia que lee las carpetas del NAS (películas, series, música) y las reproduce en cualquier dispositivo. Corre en Docker igual que Pi-hole.</p>
+<ul><li data-x="141">Con el N100 puede hacer transcodificación por hardware (Quick Sync).</li></ul>
+</div>
+<div class="mini">
+<h4 data-x="142">🔒 Unbound (DNS recursivo propio)</h4>
+<p data-x="143">En vez de preguntar a Google/Cloudflare, Pi-hole puede resolver directamente desde los servidores raíz: más privacidad, un poco más de latencia la primera vez.</p>
+</div>
+<div class="mini">
+<h4 data-x="144">☁️ Nextcloud / Syncthing</h4>
+<p data-x="145">Si quieres sincronizar fotos del celular o carpetas entre dispositivos. Syncthing es más ligero; Nextcloud ofrece una "nube" completa.</p>
+</div>
+</div>
+</section>
+<!-- ===== 10. MANTENIMIENTO ===== -->
+<section class="card" id="mant">
+<h2 data-x="146"><span class="num">10</span> Respaldos y mantenimiento</h2>
+<div class="note danger" data-x="147"><strong>Regla 3-2-1:</strong> 3 copias de tus datos, en 2 tipos de medios distintos, con 1 fuera de casa. Un NAS <em>no es</em> un respaldo: si borras un archivo por error o un virus cifra la carpeta, se pierde en todos lados.</div>
+<h3 data-x="148">Respaldo automático a un segundo disco</h3>
+<p data-x="149">Conecta el disco de respaldo, móntalo en <code>/mnt/backup</code> (igual que en 8.1) y programa una copia nocturna:</p>
+<div class="code"><button class="copy" data-x="150" type="button">Copiar</button><pre><code>sudo crontab -e
 <span class="cm"># añade esta línea: todos los días a las 3:00 a. m.</span>
 0 3 * * * rsync -a --delete /srv/nas/ /mnt/backup/nas/</code></pre></div>
-        <p><code>--delete</code> refleja los borrados en la copia. Si quieres conservar archivos eliminados accidentalmente, quítalo o usa una herramienta con versiones como <em>restic</em> o <em>borg</em>.</p>
-        <h3>Revisar la salud de los discos</h3>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code>sudo smartctl -H /dev/sda
+<p data-x="151"><code>--delete</code> refleja los borrados en la copia. Si quieres conservar archivos eliminados accidentalmente, quítalo o usa una herramienta con versiones como <em>restic</em> o <em>borg</em>.</p>
+<h3 data-x="152">Revisar la salud de los discos</h3>
+<div class="code"><button class="copy" data-x="153" type="button">Copiar</button><pre><code>sudo smartctl -H /dev/sda
 sudo smartctl -a /dev/sdb         <span class="cm"># si da error con cajas USB, prueba: -d sat</span></code></pre></div>
-        <h3>Actualizaciones</h3>
-        <div class="code"><button class="copy" type="button">Copiar</button><pre><code><span class="cm"># Sistema (una vez al mes)</span>
+<h3 data-x="154">Actualizaciones</h3>
+<div class="code"><button class="copy" data-x="155" type="button">Copiar</button><pre><code><span class="cm"># Sistema (una vez al mes)</span>
 sudo apt update &amp;&amp; sudo apt full-upgrade -y
 
 <span class="cm"># Pi-hole</span>
 cd ~/pihole &amp;&amp; docker compose pull &amp;&amp; docker compose up -d
 docker image prune -f</code></pre></div>
-        <div class="note"><strong>Haz copia de la configuración:</strong> la carpeta <code>~/pihole/etc-pihole</code> contiene tus listas y ajustes. Inclúyela en el respaldo. El panel también permite exportar la configuración (<em>Settings → Teleporter</em>).</div>
-      </section>
-
-      <!-- ===== 11. PROBLEMAS ===== -->
-      <section class="card" id="fallas">
-        <h2><span class="num">11</span> Problemas comunes y límites</h2>
-        <details class="faq"><summary>El contenedor no arranca: "port 53 already in use"</summary><div>En Ubuntu, <code>systemd-resolved</code> ocupa el puerto 53. Desactiva su "stub listener": edita <code>/etc/systemd/resolved.conf</code>, pon <code>DNSStubListener=no</code> y ejecuta <code>sudo systemctl restart systemd-resolved</code>. Verifica quién usa el puerto con <code>sudo ss -lntup | grep :53</code>.</div></details>
-        <details class="faq"><summary>Una página o app dejó de funcionar</summary><div>Probablemente un dominio legítimo quedó bloqueado. En el panel, <em>Query Log</em>, busca el dominio bloqueado de ese momento y agrégalo a la lista blanca (<em>Allow</em>). Pasa seguido con enlaces de seguimiento de tiendas, correos y apps de bancos.</div></details>
-        <details class="faq"><summary>Todavía veo anuncios en YouTube, Instagram o apps de TV</summary><div>Es un límite real: el bloqueo por DNS solo detiene anuncios que vienen de dominios separados. Los anuncios de YouTube, Instagram o Facebook se sirven desde los mismos dominios que el contenido, así que Pi-hole no puede distinguirlos. Para la web en el navegador, complementa con una extensión como uBlock Origin.</div></details>
-        <details class="faq"><summary>¿Por qué siguen saliendo los avisos de cookies?</summary><div>Esos avisos forman parte del código de cada sitio y se sirven desde su propio dominio, así que el DNS no puede quitarlos sin romper la página. En el navegador, uBlock Origin tiene listas de "molestias" (Annoyances) que ocultan los avisos de cookies.</div></details>
-        <details class="faq"><summary>Algunos dispositivos se saltan Pi-hole</summary><div>Navegadores con "DNS seguro/DoH", Android con "DNS privado" y algunos Smart TV usan sus propios servidores DNS. Desactiva esas opciones en el dispositivo. Avanzado: en el router, redirige todo el tráfico al puerto 53 hacia el servidor.</div></details>
-        <details class="faq"><summary>Se fue la luz y el servidor no volvió</summary><div>Revisa la opción de BIOS "Power On after AC loss" y comprueba el disco: <code>sudo systemctl status srv-nas.mount</code> y <code>docker ps</code>. Si ocurre seguido, un UPS pequeño lo soluciona.</div></details>
-        <details class="faq"><summary>No veo el NAS desde Windows</summary><div>Usa la IP directamente (<code>\\192.168.1.10\nas</code>). Verifica que el firewall permite Samba, que el usuario está en el grupo <code>nas</code> y que ejecutaste <code>smbpasswd -a</code>. Revisa el log con <code>sudo journalctl -u smbd -n 50</code>.</div></details>
-        <div class="note warn"><strong>Legal y ético:</strong> bloquear anuncios es tu decisión sobre tu red. Recuerda que muchos creadores y medios se financian con ellos; si hay un sitio que quieres apoyar, agrégalo a la lista blanca o contribúyele directamente.</div>
-      </section>
-
-      <!-- ===== CHECKLIST ===== -->
-      <section class="card" id="check">
-        <h2>✅ Checklist final</h2>
-        <div class="progress"><div id="progBar"></div></div>
-        <p class="mono" style="font-size:12px;color:var(--text-muted);margin:0 0 6px;" id="progTxt">0 de 0</p>
-        <div id="checks"></div>
-        <p style="font-size:12px;color:var(--text-muted);">Tu avance se guarda solo en este navegador.</p>
-      </section>
-
-    </main>
-
-    <!-- ===== ANUNCIOS DERECHA ===== -->
-    <aside class="ad-col" id="adRight" aria-label="Publicidad simulada"></aside>
-  </div>
-
-  <!-- Dock fijo: ventanas emergentes, anuncio pegajoso y aviso de cookies -->
-  <div id="dock">
-    <div id="popStack" aria-live="polite"></div>
-    <div id="stickyAd"></div>
-    <div id="cookieBar" role="dialog" aria-label="Aviso de cookies">
-      <div class="ctext"><strong>🍪 ¡Hola, galletitas!</strong> Esta página usa <b>2,847 cookies</b> (de mentira) para "mejorar tu experiencia" y venderla al mejor postor.
+<div class="note" data-x="156"><strong>Haz copia de la configuración:</strong> la carpeta <code>~/pihole/etc-pihole</code> contiene tus listas y ajustes. Inclúyela en el respaldo. El panel también permite exportar la configuración (<em>Settings → Teleporter</em>).</div>
+</section>
+<!-- ===== 11. PROBLEMAS ===== -->
+<section class="card" id="fallas">
+<h2 data-x="157"><span class="num">11</span> Problemas comunes y límites</h2>
+<details class="faq"><summary data-x="158">El contenedor no arranca: "port 53 already in use"</summary><div data-x="159">En Ubuntu, <code>systemd-resolved</code> ocupa el puerto 53. Desactiva su "stub listener": edita <code>/etc/systemd/resolved.conf</code>, pon <code>DNSStubListener=no</code> y ejecuta <code>sudo systemctl restart systemd-resolved</code>. Verifica quién usa el puerto con <code>sudo ss -lntup | grep :53</code>.</div></details>
+<details class="faq"><summary data-x="160">Una página o app dejó de funcionar</summary><div data-x="161">Probablemente un dominio legítimo quedó bloqueado. En el panel, <em>Query Log</em>, busca el dominio bloqueado de ese momento y agrégalo a la lista blanca (<em>Allow</em>). Pasa seguido con enlaces de seguimiento de tiendas, correos y apps de bancos.</div></details>
+<details class="faq"><summary data-x="162">Todavía veo anuncios en YouTube, Instagram o apps de TV</summary><div data-x="163">Es un límite real: el bloqueo por DNS solo detiene anuncios que vienen de dominios separados. Los anuncios de YouTube, Instagram o Facebook se sirven desde los mismos dominios que el contenido, así que Pi-hole no puede distinguirlos. Para la web en el navegador, complementa con una extensión como uBlock Origin.</div></details>
+<details class="faq"><summary data-x="164">¿Por qué siguen saliendo los avisos de cookies?</summary><div data-x="165">Esos avisos forman parte del código de cada sitio y se sirven desde su propio dominio, así que el DNS no puede quitarlos sin romper la página. En el navegador, uBlock Origin tiene listas de "molestias" (Annoyances) que ocultan los avisos de cookies.</div></details>
+<details class="faq"><summary data-x="166">Algunos dispositivos se saltan Pi-hole</summary><div data-x="167">Navegadores con "DNS seguro/DoH", Android con "DNS privado" y algunos Smart TV usan sus propios servidores DNS. Desactiva esas opciones en el dispositivo. Avanzado: en el router, redirige todo el tráfico al puerto 53 hacia el servidor.</div></details>
+<details class="faq"><summary data-x="168">Se fue la luz y el servidor no volvió</summary><div data-x="169">Revisa la opción de BIOS "Power On after AC loss" y comprueba el disco: <code>sudo systemctl status srv-nas.mount</code> y <code>docker ps</code>. Si ocurre seguido, un UPS pequeño lo soluciona.</div></details>
+<details class="faq"><summary data-x="170">No veo el NAS desde Windows</summary><div data-x="171">Usa la IP directamente (<code>\\192.168.1.10\nas</code>). Verifica que el firewall permite Samba, que el usuario está en el grupo <code>nas</code> y que ejecutaste <code>smbpasswd -a</code>. Revisa el log con <code>sudo journalctl -u smbd -n 50</code>.</div></details>
+<div class="note warn" data-x="172"><strong>Legal y ético:</strong> bloquear anuncios es tu decisión sobre tu red. Recuerda que muchos creadores y medios se financian con ellos; si hay un sitio que quieres apoyar, agrégalo a la lista blanca o contribúyele directamente.</div>
+</section>
+<!-- ===== CHECKLIST ===== -->
+<section class="card" id="check">
+<h2 data-x="173">✅ Checklist final</h2>
+<div class="progress"><div id="progBar"></div></div>
+<p class="mono"  id="progTxt" style="font-size:12px;color:var(--text-muted);margin:0 0 6px;">0 de 0</p>
+<div id="checks"></div>
+<p data-x="175" style="font-size:12px;color:var(--text-muted);">Tu avance se guarda solo en este navegador.</p>
+</section>
+</main>
+<!-- ===== ANUNCIOS DERECHA ===== -->
+<aside aria-label="Publicidad simulada" class="ad-col" id="adRight"></aside>
+</div>
+<!-- Dock fijo: ventanas emergentes, anuncio pegajoso y aviso de cookies -->
+<div id="dock">
+<div aria-live="polite" id="popStack"></div>
+<div id="stickyAd"></div>
+<div aria-label="Aviso de cookies" id="cookieBar" role="dialog">
+<div class="ctext" data-x="176"><strong>🍪 ¡Hola, galletitas!</strong> Esta página usa <b>2,847 cookies</b> (de mentira) para "mejorar tu experiencia" y venderla al mejor postor.
         <span class="cnote">En realidad no usamos cookies de seguimiento: solo guardamos tu tema y tu checklist en tu navegador.</span></div>
-      <div class="cbtns">
-        <button type="button" class="cbtn" data-ck="none">Rechazar todas</button>
-        <button type="button" class="cbtn" data-cfg>Configurar</button>
-        <button type="button" class="cbtn pri" data-ck="all">Aceptar todas</button>
-      </div>
-    </div>
-  </div>
-  <div id="modalLayer" aria-hidden="false"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
-
-  <footer>
-    <span>Guía hecha por <strong>FrancOS</strong> · Powered by FrancOS 2.1</span>
-    <span>
-      <a href="https://github.com/SimuladorCNC2D" target="_blank" rel="noopener">GitHub</a> ·
+<div class="cbtns">
+<button class="cbtn" data-ck="none" data-x="177" type="button">Rechazar todas</button>
+<button class="cbtn" data-cfg="" data-x="178" type="button">Configurar</button>
+<button class="cbtn pri" data-ck="all" data-x="179" type="button">Aceptar todas</button>
+</div>
+</div>
+</div>
+<div aria-hidden="false" id="modalLayer"><div aria-modal="true" class="mbox" id="mbox" role="dialog"></div></div>
+<footer data-x="180">
+<span>Guía hecha por <strong>FrancOS</strong> · Powered by FrancOS 2.1</span>
+<span>
+<a href="https://github.com/SimuladorCNC2D" rel="noopener" target="_blank">GitHub</a> ·
       <a href="mailto:francos.dev@outlook.com?subject=Gu%C3%ADa%20servidor%20casero">Contacto</a> ·
       <a href="#" id="cookiePrefs">Preferencias de cookies</a>
-    </span>
-    <span style="flex-basis:100%;font-size:11px;">Todos los anuncios y ventanas emergentes de esta página son simulados con fines demostrativos; las marcas, ofertas y dominios son ficticios. Sus botones abren sitios reales (documentación y proyectos citados en la guía). El aviso de cookies también es una parodia: la página no usa cookies de seguimiento. Las instrucciones se ofrecen tal cual: revisa cada comando antes de ejecutarlo, sobre todo los que formatean discos.</span>
-  </footer>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
+</span>
+<span style="flex-basis:100%;font-size:11px;">Todos los anuncios y ventanas emergentes de esta página son simulados con fines demostrativos; las marcas, ofertas y dominios son ficticios. Sus botones abren sitios reales (documentación y proyectos citados en la guía). El aviso de cookies también es una parodia: la página no usa cookies de seguimiento. Las instrucciones se ofrecen tal cual: revisa cada comando antes de ejecutarlo, sobre todo los que formatean discos.</span>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
     (function () {
       var $ = function (id) { return document.getElementById(id); };
       var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -616,15 +604,67 @@ docker image prune -f</code></pre></div>
       var toastTimer;
       function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1800); }
 
-      // ===== Tema =====
-      function setTheme(dark) {
-        document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
-        $('themeTxt').textContent = dark ? 'Modo día' : 'Modo noche';
-        $('btnTheme').firstChild.nodeValue = dark ? '☀️ ' : '🌙 ';
-        store.set('francos_srv_theme', dark ? 'dark' : 'light');
+      // ===== Tema: día, noche o automático (sigue al dispositivo). Por defecto, noche. =====
+      // ===== Idioma (ES / EN) =====
+      var LANG = (function () { var s = store.get('francos_srv_lang'); if (s === 'es' || s === 'en') return s; return /^es/i.test(navigator.language || 'es') ? 'es' : 'en'; })();
+      var EN_X = {"0": "🖥️ <span>Home server <span class=\"accent\">Pi-hole + NAS</span></span>", "3": "Turn a mini PC into a <span class=\"accent\">home server</span>: no ads and your own cloud", "4": "A single box the size of a book that blocks ads and trackers on <strong>every</strong> device in your home (Pi-hole) and also stores and shares your files over the network (NAS with Samba).", "5": "<strong>What you will achieve</strong>", "6": "Phones, TVs and laptops without ads in apps and websites (nothing to install on each one).", "7": "A shared folder reachable from Windows, Android, Mac and Linux.", "8": "Power use of just a few watts, on 24/7.", "9": "Secure remote access from outside your home (optional).", "10": "<span class=\"badge\">⏱ 2–3 hours</span><span class=\"badge\">💰 From ~US$ 150</span><span class=\"badge\">🐧 Debian + Docker</span><span class=\"badge\">Level: intermediate</span>", "11": "<strong>Try this 👆</strong> Press the <em>Pi-hole</em> button above and watch the ads disappear (they are all fake). You can close them with the ✕… but sometimes more show up 😈. Their buttons lead to real sites related to the guide.", "12": "\n<a href=\"#plan\">1 · Plan</a><a href=\"#hardware\">2 · Hardware</a><a href=\"#so\">3 · System</a><a href=\"#base\">4 · Base</a><a href=\"#docker\">5 · Docker</a><a href=\"#pihole\">6 · Pi-hole</a><a href=\"#red\">7 · Router</a><a href=\"#nas\">8 · NAS</a><a href=\"#extras\">9 · Extras</a><a href=\"#mant\">10 · Backups</a><a href=\"#fallas\">11 · Problems</a><a href=\"#check\">Checklist</a>\n", "13": "<span class=\"num\">1</span> How it all works", "14": "Pi-hole is a <strong>DNS server</strong>. Every time a device wants to open a page, it first asks \"what is the IP of this domain?\". If the domain is on an ad or tracker list, Pi-hole answers with an empty address and the ad is never downloaded. The NAS is separate: it is the same mini PC sharing a folder from its disks over the network.", "15": "The trick is to tell the router to hand out the mini PC's IP as the DNS server. That way every device asks Pi-hole first, without configuring them one by one.", "16": "<strong>Heads up:</strong> if the mini PC is turned off, <em>nobody in the house will have internet</em> (nobody can resolve names). We solve this in section 7 with a backup DNS and tips to avoid it.", "17": "<span class=\"num\">2</span> What you need", "18": "Part", "19": "Recommendation", "20": "Why", "21": "<strong>Mini PC</strong>", "22": "Intel N100 / N95 / N150 (or a used i3/i5 from the 6th–8th gen.)", "23": "Uses ~6–15 W, plenty of power for DNS + Samba + extras.", "24": "<strong>RAM</strong>", "25": "8 GB (minimum 4 GB)", "26": "Pi-hole uses very little; the extra RAM helps with caching and more services.", "27": "<strong>System disk</strong>", "28": "SSD 128–256 GB (usually included)", "29": "Fast boot and fewer failures than an HDD.", "30": "<strong>Data disk</strong>", "31": "2.5\" or 3.5\" HDD of 1–4 TB in a USB 3.0 enclosure (with its own power supply if 3.5\")", "32": "Cheap and high capacity. If the mini PC has a SATA bay or a second M.2 slot, even better.", "33": "<strong>Second disk</strong>", "34": "Another disk of the same size or larger", "35": "For the backup (see section 10). A single disk is not a backup.", "36": "<strong>Network cable</strong>", "37": "Cat5e/Cat6 to the router", "38": "A DNS server over Wi-Fi is a bad idea: use a cable.", "39": "<strong>USB 8 GB+</strong>", "40": "Any", "41": "To install the system.", "42": "<strong>Small UPS</strong> (optional)", "43": "Surge protector with a 600 VA battery or similar", "44": "Prevents disk corruption during power cuts and keeps the internet alive.", "45": "<strong>Prices:</strong> these are approximate ranges and change by store and country; check the current price before buying. An N100 with 8 GB and an SSD usually costs around US$ 120–180 new.", "46": "<strong>Important:</strong> avoid setting up RAID over USB. If you want real redundancy, use disks connected directly by SATA/NVMe; otherwise, a periodic backup to a second disk is simpler and safer.", "47": "<span class=\"num\">3</span> Install the operating system", "48": "We will use <strong>Debian 12 \"Bookworm\"</strong> (or the current stable version): light, stable and without surprises. Ubuntu Server also works, but needs an extra step with port 53 (see section 11).", "49": "Download the <em>netinst</em> image from <a href=\"https://www.debian.org/distrib/netinst\" rel=\"noopener\" target=\"_blank\">debian.org</a>.", "50": "Write it to the USB drive with <a href=\"https://etcher.balena.io/\" rel=\"noopener\" target=\"_blank\">balenaEtcher</a> or Rufus (DD/image mode).", "51": "Enter the mini PC's BIOS (usually <code>F2</code>, <code>Del</code> or <code>F7</code>) and:", "52": "Boot from the USB drive.", "53": "Enable <strong>\"Restore on AC Power Loss\" / \"Power On after power failure\"</strong> so the server comes back on its own after a blackout.", "54": "In the installer choose <em>Install</em> (text mode) and connect the network cable.", "55": "Partitions: \"Guided – use entire disk\" on the <strong>SSD</strong>. Do not touch the data disk yet (disconnect it during the installation so you do not erase it by mistake).", "56": "Under <em>Software selection</em> leave checked <strong>only</strong>: <code>SSH server</code> and <code>standard system utilities</code>. No graphical environment: it is not needed.", "57": "When it finishes, reboot, remove the USB drive and connect the data disk. Write down the IP the system showed (or look it up in the router).", "58": "<span class=\"num\">4</span> Prepare the base", "59": "From your PC, connect over SSH (on Windows 10/11 it already comes in PowerShell). Replace the user and the IP with yours:", "60": "Copy", "61": "Update and install tools", "62": "Copy", "63": "If your user does not have <code>sudo</code>, log in as root with <code>su -</code> and run <code>usermod -aG sudo yourusername</code>; then log out and back in.", "64": "Reserve a fixed IP (important)", "65": "The DNS server <strong>cannot change its IP</strong>. The cleanest way is a <em>DHCP reservation</em> in the router: find the mini PC's MAC (<code>ip link</code>) and always assign it <code>192.168.1.10</code> (or whichever you prefer, outside the dynamic range). That way you do not touch the system's network configuration.", "66": "Basic firewall", "67": "Allow only your local network (adjust the range if your router uses another one, for example <code>192.168.0.0/24</code>):", "68": "Copy", "69": "<strong>Heads up:</strong> the last <code>allow ... app Samba</code> will give an error until you install Samba. You can run it later, in section 8.", "70": "<strong>Docker warning:</strong> Docker publishes ports bypassing UFW. That is why you should never open any port to the server on the router (no port forwarding) and never expose the panel to the internet.", "71": "<span class=\"num\">5</span> Install Docker", "72": "Docker isolates each service in a container: it is installed, updated and removed without messing up the system. With the official convenience script:", "73": "Copy", "74": "If you see the message \"Hello from Docker!\", everything is ready. (If you prefer to install from Docker's apt repository, follow the <a href=\"https://docs.docker.com/engine/install/debian/\" rel=\"noopener\" target=\"_blank\">official guide</a>.)", "75": "<span class=\"num\">6</span> Install Pi-hole", "76": "Copy", "77": "Paste this file. Change the panel password:", "78": "<span class=\"fname\">~/pihole/docker-compose.yml</span>", "79": "Copy", "80": "Copy", "81": "Open <code>http://192.168.1.10:8080/admin</code> in the browser and log in with the password you set. To change it later:", "82": "Copy", "83": "Test before touching the router", "84": "From your PC, ask Pi-hole directly (on Windows, <code>nslookup</code> is included):", "85": "Copy", "86": "<strong>Lists:</strong> Pi-hole comes with a basic list by default. Under <em>Lists</em> in the panel you can add more (for example, the <em>StevenBlack</em> or <em>OISD</em> ones). Start with a few: more lists = more false positives that will break legitimate pages.", "87": "<strong>v5 vs v6:</strong> these variables correspond to Pi-hole v6 (current image). If you use an old tutorial with <code>WEBPASSWORD</code> or <code>DNSMASQ_LISTENING</code>, those are from v5 and no longer apply.", "88": "<span class=\"num\">7</span> Point your network to Pi-hole", "89": "Open your router's panel (usually <code>192.168.1.1</code>) and look for <em>DHCP</em> / <em>LAN</em> / <em>DNS server</em>. There are two ways:", "90": "Option A · DNS in the router's DHCP (recommended)", "91": "Primary DNS: <code>192.168.1.10</code> (the mini PC).", "92": "Secondary DNS: <strong>leave it empty</strong> if you want total blocking, or set <code>1.1.1.1</code> as a lifeline.", "93": "Restart the Wi-Fi on your devices so they pick up the new DNS.", "94": "Option B · Pi-hole as DHCP", "95": "For routers that do not let you change the DNS (common with ISP equipment).", "96": "Disable the router's DHCP and enable Pi-hole's under <em>Settings → DHCP</em>.", "97": "Requires adding <code>cap_add: [NET_ADMIN]</code> and port <code>67/udp</code> to the compose file (or using <code>network_mode: host</code>).", "98": "<strong>About the secondary DNS:</strong> if you set a public one, some devices will use it at random and ads will slip through. If you set none and the server goes down, the home internet goes down. Choose according to what bothers you more; with a UPS and good maintenance the server almost never fails.", "99": "<strong>IPv6:</strong> if your router hands out DNS over IPv6, devices can bypass Pi-hole. Disable IPv6 DNS on the router or point it to the server as well.", "100": "Check", "101": "On a phone on Wi-Fi, open <a href=\"https://d3ward.github.io/toolz/adblock.html\" rel=\"noopener\" target=\"_blank\">this blocking test</a> or just watch the Pi-hole panel: queries from all devices should appear.", "102": "Copy", "103": "<strong>Android:</strong> turn off \"Private DNS\" (Settings → Network → Private DNS → Off/Automatic), because it can bypass Pi-hole.", "104": "<span class=\"num\">8</span> Set up the NAS with Samba", "105": "8.1 Prepare the data disk", "106": "Copy", "107": "<strong>Careful:</strong> the next command <em>erases everything</em> on the partition. Double-check that <code>/dev/sdb1</code> is the data disk and not the system disk.", "108": "Copy", "109": "Add the automatic mount (replace the UUID):", "110": "Copy", "111": "<code>nofail</code> prevents the server from hanging at boot if the disk is not connected.", "112": "8.2 Users and permissions", "113": "Copy", "114": "8.3 Install and configure Samba", "115": "Copy", "116": "Add this <strong>at the end</strong> of the file:", "117": "<span class=\"fname\">/etc/samba/smb.conf</span>", "118": "Copy", "119": "Copy", "120": "8.4 Connect from your devices", "121": "System", "122": "How", "123": "Windows", "124": "Explorer → address bar: <code>\\\\192.168.1.10\\nas</code>. Right-click → \"Map network drive\" to make it permanent.", "125": "macOS", "126": "Finder → Go → Connect to Server: <code>smb://192.168.1.10/nas</code>", "127": "Linux", "128": "Files → Other Locations: <code>smb://192.168.1.10/nas</code>", "129": "Android", "130": "Apps such as <em>Solid Explorer</em>, <em>CX File Explorer</em> or <em>VLC</em> (to watch videos straight from the NAS) with the SMB protocol.", "131": "Smart TV / Kodi", "132": "Add an SMB source with the server's IP.", "133": "<strong>Prefer a web interface?</strong> <a href=\"https://www.openmediavault.org/\" rel=\"noopener\" target=\"_blank\">OpenMediaVault</a> (Debian-based) manages disks, users and Samba from the browser. You can install it and then run Pi-hole in Docker on top. This guide uses Samba \"by hand\" because it is lighter and you understand it from start to finish.", "134": "<span class=\"num\">9</span> Useful extras (optional)", "135": "🌐 Remote access with Tailscale", "136": "A simple VPN without opening ports on the router. It lets you reach the NAS and use your Pi-hole from your phone away from home.", "137": "Copy", "138": "Then, in the Tailscale console, set the server's IP as your network's DNS to take the blocking with you.", "139": "🎬 Jellyfin (your home Netflix)", "140": "A media server that reads the NAS folders (movies, series, music) and plays them on any device. It runs in Docker just like Pi-hole.", "141": "With the N100 it can do hardware transcoding (Quick Sync).", "142": "🔒 Unbound (your own recursive DNS)", "143": "Instead of asking Google/Cloudflare, Pi-hole can resolve directly from the root servers: more privacy, a bit more latency the first time.", "144": "☁️ Nextcloud / Syncthing", "145": "If you want to sync phone photos or folders between devices. Syncthing is lighter; Nextcloud offers a complete \"cloud\".", "146": "<span class=\"num\">10</span> Backups and maintenance", "147": "<strong>The 3-2-1 rule:</strong> 3 copies of your data, on 2 different types of media, with 1 off-site. A NAS <em>is not</em> a backup: if you delete a file by mistake or a virus encrypts the folder, it is lost everywhere.", "148": "Automatic backup to a second disk", "149": "Connect the backup disk, mount it at <code>/mnt/backup</code> (same as in 8.1) and schedule a nightly copy:", "150": "Copy", "151": "<code>--delete</code> mirrors deletions to the copy. If you want to keep accidentally deleted files, remove it or use a tool with versions such as <em>restic</em> or <em>borg</em>.", "152": "Check the health of the disks", "153": "Copy", "154": "Updates", "155": "Copy", "156": "<strong>Back up the configuration:</strong> the <code>~/pihole/etc-pihole</code> folder holds your lists and settings. Include it in the backup. The panel can also export the configuration (<em>Settings → Teleporter</em>).", "157": "<span class=\"num\">11</span> Common problems and limits", "158": "The container does not start: \"port 53 already in use\"", "159": "On Ubuntu, <code>systemd-resolved</code> takes port 53. Disable its \"stub listener\": edit <code>/etc/systemd/resolved.conf</code>, set <code>DNSStubListener=no</code> and run <code>sudo systemctl restart systemd-resolved</code>. Check who is using the port with <code>sudo ss -lntup | grep :53</code>.", "160": "A page or app stopped working", "161": "A legitimate domain was probably blocked. In the panel, open <em>Query Log</em>, find the domain that was blocked at that moment and add it to the allowlist (<em>Allow</em>). It often happens with store tracking links, emails and bank apps.", "162": "I still see ads on YouTube, Instagram or TV apps", "163": "It is a real limit: DNS blocking only stops ads that come from separate domains. YouTube, Instagram or Facebook ads are served from the same domains as the content, so Pi-hole cannot tell them apart. For the web in the browser, complement it with an extension such as uBlock Origin.", "164": "Why do cookie notices keep appearing?", "165": "Those notices are part of each site's code and are served from its own domain, so DNS cannot remove them without breaking the page. In the browser, uBlock Origin has \"Annoyances\" lists that hide cookie notices.", "166": "Some devices bypass Pi-hole", "167": "Browsers with \"secure DNS/DoH\", Android with \"Private DNS\" and some Smart TVs use their own DNS servers. Turn those options off on the device. Advanced: on the router, redirect all traffic to port 53 to the server.", "168": "The power went out and the server did not come back", "169": "Check the BIOS option \"Power On after AC loss\" and check the disk: <code>sudo systemctl status srv-nas.mount</code> and <code>docker ps</code>. If it happens often, a small UPS solves it.", "170": "I cannot see the NAS from Windows", "171": "Use the IP directly (<code>\\\\192.168.1.10\\nas</code>). Check that the firewall allows Samba, that the user is in the <code>nas</code> group and that you ran <code>smbpasswd -a</code>. Check the log with <code>sudo journalctl -u smbd -n 50</code>.", "172": "<strong>Legal and ethical:</strong> blocking ads is your decision about your network. Remember that many creators and media outlets are funded by them; if there is a site you want to support, add it to the allowlist or contribute to it directly.", "173": "✅ Final checklist", "175": "Your progress is saved only in this browser.", "176": "<strong>🍪 Hello, little cookies!</strong> This page uses <b>2,847 cookies</b> (fake ones) to \"improve your experience\" and sell it to the highest bidder.\n        <span class=\"cnote\">We actually do not use tracking cookies: we only save your theme and your checklist in your browser.</span>", "177": "Reject all", "178": "Customize", "179": "Accept all", "180": "\n<span>Guide made by <strong>FrancOS</strong> · Powered by FrancOS 2.1</span>\n<span>\n<a href=\"https://github.com/SimuladorCNC2D\" rel=\"noopener\" target=\"_blank\">GitHub</a> ·\n      <a href=\"mailto:francos.dev@outlook.com?subject=Home%20server%20guide\">Contact</a> ·\n      <a href=\"#\" id=\"cookiePrefs\">Cookie preferences</a>\n</span>\n<span style=\"flex-basis:100%;font-size:11px;\">All the ads and pop-ups on this page are simulated for demonstration purposes; the brands, offers and domains are fictitious. Their buttons open real sites (documentation and projects mentioned in the guide). The cookie notice is also a parody: the page does not use tracking cookies. The instructions are provided as is: review each command before running it, especially those that format disks.</span>\n"}, CM_EN = {"# Ctrl+C para salir": "# Ctrl+C to exit", "# DNS (TCP y UDP)": "# DNS (TCP and UDP)", "# Panel de Pi-hole": "# Pi-hole panel", "# Pi-hole": "# Pi-hole", "# SSH": "# SSH", "# Sistema (una vez al mes)": "# System (once a month)", "# Solo si el disco es nuevo o quieres borrarlo:": "# Only if the disk is new or you want to erase it:", "# añade esta línea: todos los días a las 3:00 a. m.": "# add this line: every day at 3:00 a.m.", "# cierra la sesión SSH y vuelve a entrar para aplicar el grupo": "# log out of SSH and back in to apply the group", "# clave para acceder por red (puede ser distinta a la de SSH)": "# password for network access (can differ from the SSH one)", "# copia el UUID": "# copy the UUID", "# debe responder 0.0.0.0 (bloqueado)": "# should answer 0.0.0.0 (blocked)", "# debe responder con una IP real": "# should answer with a real IP", "# identifica el disco (p. ej. sdb) y su partición": "# identify the disk (e.g. sdb) and its partition", "# se activa tras instalar Samba (sección 8)": "# becomes active after installing Samba (section 8)", "# si da error con cajas USB, prueba: -d sat": "# if it fails with USB enclosures, try: -d sat", "# sin indicar servidor: debe usar Pi-hole y salir 0.0.0.0": "# without specifying a server: should use Pi-hole and return 0.0.0.0", "# valida la configuración": "# validate the configuration"}, S = { es: {"blocked": "Anuncios bloqueados:", "shOn": "Pi-hole: ACTIVO", "shOff": "Pi-hole: APAGADO", "tDay": "Día", "tAuto": "Automático", "tNight": "Noche", "tAria": "Tema: día, noche o automático", "adTag": "Anuncio simulado", "closeAd": "Cerrar anuncio", "close": "Cerrar", "closeLower": "cerrar", "adBlocked": "Anuncio bloqueado", "notif": "<b>francos.example</b> quiere enviarte notificaciones", "block": "Bloquear", "allow": "Permitir", "toastWait": "Espera a que termine la cuenta regresiva 😈", "pWait": "¡Espera! ¿Ya te vas?", "pP": "Llévate gratis más guías y herramientas hechas por FrancOS. <small>(Anuncio simulado)</small>", "pCta": "SÍ, QUIERO MÁS GUÍAS", "closeIn": "Cerrar en ", "closeBtn": "✕ Cerrar", "ckTitle": "🍪 Preferencias de cookies", "ckN": "Necesarias", "ckNs": "Guardan tu tema y tu checklist, solo en tu navegador.", "ckA": "Analíticas", "ckAs": "Contar visitas. Esta página no las usa.", "ckP": "Publicidad", "ckPs": "Los anuncios son falsos: no rastrean nada.", "ckC": "Galletas de chocolate", "ckCs": "Obligatorias para el buen humor.", "rejectAll": "Rechazar todas", "savePrefs": "Guardar preferencias", "acceptAll": "Aceptar todas", "decoy": "¡Esa era la X falsa! 😅 La real es la chiquita de abajo", "allowT": "Tranquilo: no pedimos ningún permiso real 😉", "ckAll": "Aceptaste todas 🍪 (igual, no usamos cookies de seguimiento)", "ckNone": "Rechazaste todas 👍", "ckSaved": "Preferencias guardadas", "logHead": "pihole · registro de consultas DNS", "logOff": "Pi-hole apagado: tus dispositivos hablan directo con los servidores de anuncios y rastreadores.", "logWait": "Esperando consultas…", "blk": "✖ BLOQUEADO  ", "alw": "✔ PERMITIDO  ", "copy": "Copiar", "copied": "¡Copiado!", "copyFail": "No se pudo copiar", "of": " de ", "ready": " · ¡Servidor listo! 🎉", "toc": "Índice", "adsAside": "Publicidad simulada", "diagram": "Diagrama de red: Internet, router, mini PC con Pi-hole y NAS, y dispositivos", "ckDlg": "Aviso de cookies", "langAria": "Idioma", "pageTitle": "Servidor casero con mini PC: bloqueo de anuncios + NAS | FrancOS", "descr": "Guía paso a paso para convertir un mini PC en un servidor casero: bloqueo de anuncios en toda la red con Pi-hole y almacenamiento en red (NAS) con Samba.", "ogTitle": "Servidor casero con mini PC: Pi-hole + NAS", "ogDesc": "Bloquea anuncios en toda tu red y guarda tus archivos con un mini PC. Guía paso a paso con Debian, Docker, Pi-hole y Samba.", "twTitle": "Servidor casero con mini PC: Pi-hole + NAS", "twDesc": "Bloqueo de anuncios en toda tu red y almacenamiento en red con un mini PC. Paso a paso."}, en: {"blocked": "Ads blocked:", "shOn": "Pi-hole: ON", "shOff": "Pi-hole: OFF", "tDay": "Day", "tAuto": "Automatic", "tNight": "Night", "tAria": "Theme: day, night or automatic", "adTag": "Simulated ad", "closeAd": "Close ad", "close": "Close", "closeLower": "close", "adBlocked": "Ad blocked", "notif": "<b>francos.example</b> wants to send you notifications", "block": "Block", "allow": "Allow", "toastWait": "Wait for the countdown to finish 😈", "pWait": "Wait! Are you leaving already?", "pP": "Get more free guides and tools made by FrancOS. <small>(Simulated ad)</small>", "pCta": "YES, I WANT MORE GUIDES", "closeIn": "Close in ", "closeBtn": "✕ Close", "ckTitle": "🍪 Cookie preferences", "ckN": "Necessary", "ckNs": "They save your theme and your checklist, only in your browser.", "ckA": "Analytics", "ckAs": "Counting visits. This page does not use them.", "ckP": "Advertising", "ckPs": "The ads are fake: they track nothing.", "ckC": "Chocolate cookies", "ckCs": "Mandatory for good mood.", "rejectAll": "Reject all", "savePrefs": "Save preferences", "acceptAll": "Accept all", "decoy": "That was the fake X! 😅 The real one is the tiny one below", "allowT": "Relax: we are not asking for any real permission 😉", "ckAll": "You accepted all 🍪 (anyway, we do not use tracking cookies)", "ckNone": "You rejected all 👍", "ckSaved": "Preferences saved", "logHead": "pihole · DNS query log", "logOff": "Pi-hole is off: your devices talk straight to the ad and tracker servers.", "logWait": "Waiting for queries…", "blk": "✖ BLOCKED  ", "alw": "✔ ALLOWED  ", "copy": "Copy", "copied": "Copied!", "copyFail": "Could not copy", "of": " of ", "ready": " · Server ready! 🎉", "toc": "Contents", "adsAside": "Simulated advertising", "diagram": "Network diagram: Internet, router, mini PC with Pi-hole and NAS, and devices", "ckDlg": "Cookie notice", "langAria": "Language", "pageTitle": "Home server with a mini PC: ad blocking + NAS | FrancOS", "descr": "Step-by-step guide to turn a mini PC into a home server: network-wide ad blocking with Pi-hole and network storage (NAS) with Samba.", "ogTitle": "Home server with a mini PC: Pi-hole + NAS", "ogDesc": "Block ads on your whole network and store your files with a mini PC. Step-by-step guide with Debian, Docker, Pi-hole and Samba.", "twTitle": "Home server with a mini PC: Pi-hole + NAS", "twDesc": "Network-wide ad blocking and network storage with a mini PC. Step by step."} };
+      var ADS_EN = {"sky1": ["Your PC has 37 viruses!", "Free scan (it is a lie)", "SEE SOLUTION"], "sky2": ["4K Smart TV for RD$ 4,999", "Better: build your own Netflix", "SEE HOW"], "box1": ["Download free RAM", "64 GB in 1 click (a lie)", "DOWNLOAD"], "box2": ["The trick technicians hate", "A NAS in 5 minutes", "SEE THE TRICK"], "sky3": ["Earn from home", "No experience · no boss · no sense", "GET STARTED"], "sky4": ["Mega Clearance", "-90% on stress: calculate your net salary", "CALCULATE"], "ban1": ["SuperVPN Max: browse 1000% safer!", "Better: your own free VPN with Tailscale", "GET THE OFFER"], "ban2": ["Free shipping on your first purchase", "Do you program CNC? Try the G-code simulator", "USE COUPON"], "ban3": ["Tired of so many ads?", "Discover the trick (you are already reading it)", "SEE HOW"], "ban4": ["Containers without the headache", "Docker: install, delete and repeat", "LEARN"], "ban5": ["Share files with the whole house", "Samba: free and no subscription", "SEE DOCS"], "st1": ["Install our app (it does not exist)", "", "INSTALL"]}, EXTRAS_EN = [["Today only: -70%", "On salary calculators (it is free)", "VIEW"], ["Is your NAS already backing up?", "Section 10 of this guide", "GO NOW"], ["Simulate your G-code in 2D", "Toolpaths and machining times", "TRY IT"], ["Your WiFi is slow", "Blame the DNS. Sometimes.", "DIAGNOSE"]], POPS_EN = {"0": ["You are visitor 1,000,000!", "Claim your imaginary prize", "CLAIM"], "2": ["Your browser is out of date", "(spoiler: it is not) Block ads there too", "UPDATE"], "4": ["You won a trip to the Moon!", "Today only · close carefully", "CLAIM"]}, ITEMS_EN = ["Mini PC with SSD and data disk ready", "BIOS: power on automatically after a blackout", "Debian installed with SSH", "Fixed IP (DHCP reservation) assigned to the server", "System updated and firewall active", "Docker working (hello-world)", "Pi-hole up and panel reachable", "nslookup to an ad domain returns 0.0.0.0", "Router hands out the server DNS (and IPv6 checked)", "Data disk mounted at /srv/nas with nofail", "Samba working and folder visible from my PC", "Automatic backup to a second disk scheduled", "I checked the disks' SMART", "Pi-hole configuration included in the backup"];
+      function T(k) { return S[LANG][k]; }
+      function over(d, v) { var o = {}; for (var k in d) o[k] = d[k]; o.t = v[0]; o.s = v[1]; o.c = v[2]; return o; }
+      function adT(k) { return LANG === 'en' && ADS_EN[k] ? over(ADS[k], ADS_EN[k]) : ADS[k]; }
+      function exT(i) { return LANG === 'en' ? over(EXTRAS[i], EXTRAS_EN[i]) : EXTRAS[i]; }
+      function popT(d) { var i = POPS.indexOf(d); return (LANG === 'en' && POPS_EN[i]) ? over(d, POPS_EN[i]) : d; }
+      function setMeta(sel, v) { var m = document.querySelector(sel); if (m) m.setAttribute('content', v); }
+      function applyStatic() {
+        var de = document.documentElement; de.lang = LANG;
+        document.title = T('pageTitle');
+        setMeta('meta[name="description"]', T('descr')); setMeta('meta[property="og:title"]', T('ogTitle')); setMeta('meta[property="og:description"]', T('ogDesc'));
+        setMeta('meta[name="twitter:title"]', T('twTitle')); setMeta('meta[name="twitter:description"]', T('twDesc')); setMeta('meta[property="og:locale"]', LANG === 'en' ? 'en_US' : 'es_DO');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-x]'), function (el) {
+          if (el._es === undefined) el._es = el.innerHTML;
+          el.innerHTML = LANG === 'en' ? EN_X[el.getAttribute('data-x')] : el._es;
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.cm'), function (el) {
+          if (el._es === undefined) el._es = el.textContent;
+          el.textContent = LANG === 'en' && CM_EN[el._es] ? CM_EN[el._es] : el._es;
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.ad-col'), function (a) { a.setAttribute('aria-label', T('adsAside')); });
+        document.querySelector('.toc').setAttribute('aria-label', T('toc'));
+        document.querySelector('svg.diagram').setAttribute('aria-label', T('diagram'));
+        $('cookieBar').setAttribute('aria-label', T('ckDlg'));
+        $('themeSeg').setAttribute('aria-label', T('tAria'));
+        $('blkLbl').textContent = T('blocked');
+        var ls = $('langSel'); ls.setAttribute('data-lang', LANG); ls.setAttribute('aria-label', T('langAria'));
+        Array.prototype.forEach.call(ls.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === LANG ? 'true' : 'false'); });
       }
-      $('btnTheme').addEventListener('click', function () { setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'); });
-      setTheme(store.get('francos_srv_theme') !== 'light');
+      function applyLangInit() {
+        $('langSel').addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b || b.getAttribute('data-l') === LANG) return;
+          LANG = b.getAttribute('data-l'); store.set('francos_srv_lang', LANG); window.__applyLang();
+        });
+        window.__applyLang();
+      }
+
+      var themeSeg = $('themeSeg');
+      var mqOscuro = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      
+      function prefTema() { var p = store.get('francos_srv_theme'); return (p === 'light' || p === 'auto') ? p : 'dark'; }
+      function esNocheActual() { var p = prefTema(); return p === 'auto' ? !!(mqOscuro && mqOscuro.matches) : p === 'dark'; }
+      function aplicarTema() {
+        var pref = prefTema();
+        document.documentElement.setAttribute('data-theme', esNocheActual() ? 'dark' : '');
+        themeSeg.setAttribute('data-pref', pref);
+        themeSeg.querySelectorAll('button').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.pref === pref ? 'true' : 'false');
+          var nm = T({light:'tDay',auto:'tAuto',dark:'tNight'}[b.dataset.pref]); b.title = nm; b.setAttribute('aria-label', nm);
+        });
+      }
+      themeSeg.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || b.dataset.pref === prefTema()) return;
+        store.set('francos_srv_theme', b.dataset.pref); aplicarTema();
+      });
+      if (mqOscuro) { var alCambiarSistema = function () { if (prefTema() === 'auto') aplicarTema(); }; if (mqOscuro.addEventListener) mqOscuro.addEventListener('change', alCambiarSistema); else if (mqOscuro.addListener) mqOscuro.addListener(alCambiarSistema); }
+      aplicarTema();
 
       // ===== Anuncios simulados =====
       var U = {
@@ -662,12 +702,12 @@ docker image prune -f</code></pre></div>
       function ext(u) { return /^https?:/.test(u); }
       function cta(c, u) { return '<a class="ad-cta" href="' + u + '"' + (ext(u) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + c + '</a>'; }
       function adHtml(k) {
-        var a = ADS[k];
+        var a = adT(k);
         return '<div class="ad ' + a.cls + '" style="--g:' + a.g + '" data-ad data-dom="' + a.d + '">' +
-          '<span class="ad-tag">Anuncio simulado</span><button type="button" class="ad-x" aria-label="Cerrar anuncio" title="Cerrar">✕</button>' +
+          '<span class="ad-tag">' + T('adTag') + '</span><button type="button" class="ad-x" aria-label="' + T('closeAd') + '" title="' + T('close') + '">✕</button>' +
           '<div class="ad-body"><div class="ad-emoji">' + a.e + '</div>' +
           '<div><div class="ad-title' + (a.blink ? ' blink' : '') + '">' + a.t + '</div><div class="ad-sub">' + a.s + '</div></div>' + cta(a.c, a.u) + '</div>' +
-          '<div class="ad-blocked"><span class="sh">🛡️</span><b>Anuncio bloqueado</b><code>' + a.d + '</code><small>→ 0.0.0.0</small></div></div>';
+          '<div class="ad-blocked"><span class="sh">🛡️</span><b>' + T('adBlocked') + '</b><code>' + a.d + '</code><small>→ 0.0.0.0</small></div></div>';
       }
       $('adLeft').innerHTML = adHtml('sky1') + adHtml('box1') + adHtml('sky3');
       $('adRight').innerHTML = adHtml('sky2') + adHtml('box2') + adHtml('sky4');
@@ -697,13 +737,26 @@ docker image prune -f</code></pre></div>
       function fitPad() { document.body.style.paddingBottom = ($('cookieBar').offsetHeight + $('stickyAd').offsetHeight) + 'px'; }
       try { var ro = new ResizeObserver(fitPad); ro.observe($('cookieBar')); ro.observe($('stickyAd')); } catch (e) {}
 
+
+      function regenAds() {
+        $('adLeft').innerHTML = adHtml('sky1') + adHtml('box1') + adHtml('sky3');
+        $('adRight').innerHTML = adHtml('sky2') + adHtml('box2') + adHtml('sky4');
+        $('adTop').innerHTML = adHtml('ban1');
+        $('adMid').innerHTML = adHtml('ban2');
+        placeInline(mq.matches);
+        if ($('stickyAd').innerHTML) $('stickyAd').innerHTML = adHtml('st1');
+        if (on) Array.prototype.forEach.call(document.querySelectorAll('[data-ad]'), function () {});
+        var ps = $('popStack'); if (ps.children.length) { ps.innerHTML = ''; if (!on) { clearPopTimers(); schedulePops(); } }
+        if (promoOpen) closeModal(true);
+        fitPad();
+      }
       // ===== Ventanas emergentes =====
       var on = false, blocked = 0, popTimers = [], extraTimer = null, extrasSpawned = 0, promoOpen = false, promoTimer = null, modalLocked = false;
       function stdPopInner(d, decoy) {
-        return '<span class="ad-tag">Anuncio simulado</span>' +
-          '<button type="button" class="ad-x' + (decoy ? ' decoy' : '') + '" aria-label="Cerrar anuncio" title="Cerrar">✕</button>' +
+        return '<span class="ad-tag">' + T('adTag') + '</span>' +
+          '<button type="button" class="ad-x' + (decoy ? ' decoy' : '') + '" aria-label="' + T('closeAd') + '" title="' + T('close') + '">✕</button>' +
           '<div class="ad-body"><div class="ad-emoji">' + d.e + '</div><div><div class="ad-title">' + d.t + '</div><div class="ad-sub">' + d.s + '</div></div>' + cta(d.c, d.u) + '</div>' +
-          (decoy ? '<button type="button" class="real-x">cerrar</button>' : '');
+          (decoy ? '<button type="button" class="real-x">' + T('closeLower') + '</button>' : '');
       }
       function addPop(d) {
         if (on) return;
@@ -712,9 +765,9 @@ docker image prune -f</code></pre></div>
         el.setAttribute('data-pop', '');
         if (d.g) el.style.setProperty('--g', d.g);
         if (d.kind === 'notif') {
-          el.innerHTML = '<span class="ad-tag" style="color:var(--text-muted)">Anuncio simulado</span><button type="button" class="ad-x" aria-label="Cerrar" title="Cerrar">✕</button>' +
-            '<div class="pbody"><div class="pt">🔔 <b>francos.example</b> quiere enviarte notificaciones</div>' +
-            '<div class="pbtns"><button type="button" class="cbtn" data-pa="no">Bloquear</button><button type="button" class="cbtn pri" data-pa="yes">Permitir</button></div></div>';
+          el.innerHTML = '<span class="ad-tag" style="color:var(--text-muted)">' + T('adTag') + '</span><button type="button" class="ad-x" aria-label="' + T('close') + '" title="' + T('close') + '">✕</button>' +
+            '<div class="pbody"><div class="pt">🔔 ' + T('notif') + '</div>' +
+            '<div class="pbtns"><button type="button" class="cbtn" data-pa="no">' + T('block') + '</button><button type="button" class="cbtn pri" data-pa="yes">' + T('allow') + '</button></div></div>';
         } else el.innerHTML = stdPopInner(d, d.kind === 'decoy');
         var st = $('popStack'); st.appendChild(el);
         while (st.children.length > (window.innerWidth <= 600 ? 2 : 3)) st.removeChild(st.firstChild);
@@ -722,12 +775,12 @@ docker image prune -f</code></pre></div>
       function spawnExtra() {
         if (on || extrasSpawned >= 6) return;
         extrasSpawned++;
-        var d = EXTRAS[Math.floor(Math.random() * EXTRAS.length)];
+        var di = Math.floor(Math.random() * EXTRAS.length), d = exT(di);
         addPop({ kind:'std', g:d.g, e:d.e, t:d.t, s:d.s, c:d.c, u:d.u });
       }
       function showPop(d) {
         if (on) return;
-        if (d.kind === 'modal') openPromo(); else addPop(d);
+        if (d.kind === 'modal') openPromo(); else addPop(popT(d));
       }
       function clearPopTimers() { popTimers.forEach(clearTimeout); popTimers = []; clearInterval(extraTimer); }
       function schedulePops() {
@@ -747,21 +800,21 @@ docker image prune -f</code></pre></div>
       // ===== Ventana modal =====
       function openModal(html, cls) { $('mbox').className = 'mbox ' + (cls || ''); $('mbox').innerHTML = html; $('modalLayer').classList.add('open'); }
       function closeModal(force) {
-        if (modalLocked && !force) { toast('Espera a que termine la cuenta regresiva 😈'); return; }
+        if (modalLocked && !force) { toast(T('toastWait')); return; }
         clearInterval(promoTimer); modalLocked = false; promoOpen = false;
         $('modalLayer').classList.remove('open'); $('mbox').innerHTML = '';
       }
       function openPromo() {
         if (on) return;
         promoOpen = true; modalLocked = true;
-        openModal('<button type="button" class="mclose" id="mClose" disabled>Cerrar en 5</button>' +
-          '<div style="font-size:46px">🎁</div><h3>¡Espera! ¿Ya te vas?</h3>' +
-          '<p>Llévate gratis más guías y herramientas hechas por FrancOS. <small>(Anuncio simulado)</small></p>' + cta('SÍ, QUIERO MÁS GUÍAS', U.gh), 'promo');
+        openModal('<button type="button" class="mclose" id="mClose" disabled>' + T('closeIn') + '5</button>' +
+          '<div style="font-size:46px">🎁</div><h3>' + T('pWait') + '</h3>' +
+          '<p>' + T('pP') + '</p>' + cta(T('pCta'), U.gh), 'promo');
         var n = 5, b = $('mClose');
         promoTimer = setInterval(function () {
           n--;
-          if (n <= 0) { clearInterval(promoTimer); modalLocked = false; b.disabled = false; b.textContent = '✕ Cerrar'; }
-          else b.textContent = 'Cerrar en ' + n;
+          if (n <= 0) { clearInterval(promoTimer); modalLocked = false; b.disabled = false; b.textContent = T('closeBtn'); }
+          else b.textContent = T('closeIn') + n;
         }, 1000);
       }
       $('modalLayer').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
@@ -771,12 +824,12 @@ docker image prune -f</code></pre></div>
       function ckHide() { $('cookieBar').classList.remove('show'); fitPad(); }
       function ckShow() { $('cookieBar').classList.add('show'); fitPad(); }
       function openCookieConfig() {
-        openModal('<h3>🍪 Preferencias de cookies</h3>' +
-          '<div class="ck-row"><input type="checkbox" checked disabled><div><b>Necesarias</b><small>Guardan tu tema y tu checklist, solo en tu navegador.</small></div></div>' +
-          '<div class="ck-row"><input type="checkbox" id="ckA"><div><b>Analíticas</b><small>Contar visitas. Esta página no las usa.</small></div></div>' +
-          '<div class="ck-row"><input type="checkbox" id="ckP"><div><b>Publicidad</b><small>Los anuncios son falsos: no rastrean nada.</small></div></div>' +
-          '<div class="ck-row"><input type="checkbox" checked disabled><div><b>Galletas de chocolate</b><small>Obligatorias para el buen humor.</small></div></div>' +
-          '<div class="mbtns"><button type="button" class="cbtn" data-ck="none">Rechazar todas</button><button type="button" class="cbtn" data-ck="custom">Guardar preferencias</button><button type="button" class="cbtn pri" data-ck="all">Aceptar todas</button></div>');
+        openModal('<h3>' + T('ckTitle') + '</h3>' +
+          '<div class="ck-row"><input type="checkbox" checked disabled><div><b>' + T('ckN') + '</b><small>' + T('ckNs') + '</small></div></div>' +
+          '<div class="ck-row"><input type="checkbox" id="ckA"><div><b>' + T('ckA') + '</b><small>' + T('ckAs') + '</small></div></div>' +
+          '<div class="ck-row"><input type="checkbox" id="ckP"><div><b>' + T('ckP') + '</b><small>' + T('ckPs') + '</small></div></div>' +
+          '<div class="ck-row"><input type="checkbox" checked disabled><div><b>' + T('ckC') + '</b><small>' + T('ckCs') + '</small></div></div>' +
+          '<div class="mbtns"><button type="button" class="cbtn" data-ck="none">' + T('rejectAll') + '</button><button type="button" class="cbtn" data-ck="custom">' + T('savePrefs') + '</button><button type="button" class="cbtn pri" data-ck="all">' + T('acceptAll') + '</button></div>');
       }
       if (!store.get('francos_srv_cookies')) setTimeout(ckShow, 1200);
 
@@ -785,13 +838,13 @@ docker image prune -f</code></pre></div>
         var t = e.target;
         var x = t.closest && t.closest('.ad-x');
         if (x) {
-          if (x.classList.contains('decoy')) { toast('¡Esa era la X falsa! 😅 La real es la chiquita de abajo'); return; }
+          if (x.classList.contains('decoy')) { toast(T('decoy')); return; }
           closeAd(x.closest('.ad')); return;
         }
         var rx = t.closest && t.closest('.real-x'); if (rx) { closeAd(rx.closest('.ad')); return; }
         var pa = t.closest && t.closest('[data-pa]');
         if (pa) {
-          if (pa.dataset.pa === 'yes') toast('Tranquilo: no pedimos ningún permiso real 😉');
+          if (pa.dataset.pa === 'yes') toast(T('allowT'));
           closeAd(pa.closest('.ad')); return;
         }
         var mc = t.closest && t.closest('#mClose'); if (mc) { closeModal(); return; }
@@ -799,7 +852,7 @@ docker image prune -f</code></pre></div>
         if (ck) {
           var v = ck.dataset.ck;
           store.set('francos_srv_cookies', v); ckHide(); closeModal(true);
-          toast(v === 'all' ? 'Aceptaste todas 🍪 (igual, no usamos cookies de seguimiento)' : v === 'none' ? 'Rechazaste todas 👍' : 'Preferencias guardadas');
+          toast(v === 'all' ? T('ckAll') : v === 'none' ? T('ckNone') : T('ckSaved'));
           return;
         }
         var cfg = t.closest && t.closest('[data-cfg]'); if (cfg) { openCookieConfig(); return; }
@@ -808,16 +861,17 @@ docker image prune -f</code></pre></div>
 
       // ===== Pi-hole ON/OFF + registro DNS =====
       var logTimer = null, lines = [];
+      function setPiholeLabel() { $('shieldTxt').textContent = T(on ? 'shOn' : 'shOff'); }
       var DOMS = [
         ['ads.trackerbox.example', 1], ['metrics.adnetwork.example', 1], ['github.com', 0], ['pixel.socialtrack.example', 1],
         ['debian.org', 0], ['cdn.popunder.example', 1], ['wikipedia.org', 0], ['telemetry.smarttv.example', 1],
         ['docs.docker.com', 0], ['banners.bigads.example', 1], ['ads.videoplayer.example', 1], ['samba.org', 0]
       ];
       function renderLog() {
-        var html = '<div class="t-head">pihole · registro de consultas DNS</div>';
-        if (!on) html += '<div class="row" style="color:#94a3b8">Pi-hole apagado: tus dispositivos hablan directo con los servidores de anuncios y rastreadores.</div>';
-        else if (!lines.length) html += '<div class="row">Esperando consultas…</div>';
-        else html += lines.map(function (l) { return '<div class="row ' + (l.b ? 'bl' : 'al') + '">' + (l.b ? '✖ BLOQUEADO  ' : '✔ PERMITIDO  ') + l.d + '</div>'; }).join('');
+        var html = '<div class="t-head">' + T('logHead') + '</div>';
+        if (!on) html += '<div class="row" style="color:#94a3b8">' + T('logOff') + '</div>';
+        else if (!lines.length) html += '<div class="row">' + T('logWait') + '</div>';
+        else html += lines.map(function (l) { return '<div class="row ' + (l.b ? 'bl' : 'al') + '">' + (l.b ? T('blk') : T('alw')) + l.d + '</div>'; }).join('');
         $('queryLog').innerHTML = html;
       }
       function tick() {
@@ -833,7 +887,7 @@ docker image prune -f</code></pre></div>
         on = v;
         document.body.classList.toggle('pihole', v);
         $('btnShield').setAttribute('aria-pressed', v ? 'true' : 'false');
-        $('shieldTxt').textContent = v ? 'Pi-hole: ACTIVO' : 'Pi-hole: APAGADO';
+        $('shieldTxt').textContent = T(v ? 'shOn' : 'shOff');
         clearInterval(logTimer); lines = [];
         if (v) {
           clearPopTimers();
@@ -843,7 +897,9 @@ docker image prune -f</code></pre></div>
           if (promoOpen) closeModal(true);
           blocked += n + pops; $('blockedCount').textContent = blocked;
           tick(); logTimer = setInterval(tick, 1100);
-          toast('🛡️ Bloqueados: ' + n + (n === 1 ? ' anuncio' : ' anuncios') + ' y ' + pops + (pops === 1 ? ' ventana' : ' ventanas') + '. El aviso de cookies no: es de la propia página.');
+          toast(LANG === 'en'
+            ? '🛡️ Blocked: ' + n + (n === 1 ? ' ad' : ' ads') + ' and ' + pops + (pops === 1 ? ' pop-up' : ' pop-ups') + '. Not the cookie notice: it belongs to the page itself.'
+            : '🛡️ Bloqueados: ' + n + (n === 1 ? ' anuncio' : ' anuncios') + ' y ' + pops + (pops === 1 ? ' ventana' : ' ventanas') + '. El aviso de cookies no: es de la propia página.');
         } else {
           // Al apagar Pi-hole vuelven los anuncios (incluidos los que habías cerrado)
           Array.prototype.forEach.call(document.querySelectorAll('.ad.closed, .ad.closing'), function (a) { a.classList.remove('closed', 'closing'); });
@@ -860,14 +916,14 @@ docker image prune -f</code></pre></div>
       document.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('.copy'); if (!b) return;
         var txt = b.parentNode.querySelector('code').innerText;
-        var done = function () { b.textContent = '¡Copiado!'; setTimeout(function () { b.textContent = 'Copiar'; }, 1400); };
+        var done = function () { b.textContent = T('copied'); setTimeout(function () { b.textContent = T('copy'); }, 1400); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
         else fallbackCopy(txt, done);
       });
       function fallbackCopy(txt, cb) {
         var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); cb(); } catch (e) { toast('No se pudo copiar'); }
+        try { document.execCommand('copy'); cb(); } catch (e) { toast(T('copyFail')); }
         document.body.removeChild(ta);
       }
 
@@ -878,18 +934,22 @@ docker image prune -f</code></pre></div>
         'Router reparte el DNS del servidor (y IPv6 revisado)', 'Disco de datos montado en /srv/nas con nofail', 'Samba funcionando y carpeta visible desde mi PC',
         'Respaldo automático a segundo disco programado', 'Revisé SMART de los discos', 'Configuración de Pi-hole incluida en el respaldo'
       ];
+      var ITEMS_ES = ITEMS.slice();
       var saved = {}; try { saved = JSON.parse(store.get('francos_srv_checks') || '{}') || {}; } catch (e) { saved = {}; }
-      $('checks').innerHTML = ITEMS.map(function (t, i) { return '<label class="check"><input type="checkbox" data-i="' + i + '"' + (saved[i] ? ' checked' : '') + '><span>' + t + '</span></label>'; }).join('');
+      function renderChecks() { $('checks').innerHTML = (LANG === 'en' ? ITEMS_EN : ITEMS_ES).map(function (t, i) { return '<label class="check"><input type="checkbox" data-i="' + i + '"' + (saved[i] ? ' checked' : '') + '><span>' + t + '</span></label>'; }).join(''); }
+      renderChecks();
       function updProg() {
         var all = document.querySelectorAll('#checks input'), done = document.querySelectorAll('#checks input:checked').length;
         $('progBar').style.width = (done / all.length * 100) + '%';
-        $('progTxt').textContent = done + ' de ' + all.length + (done === all.length ? ' · ¡Servidor listo! 🎉' : '');
+        $('progTxt').textContent = done + T('of') + all.length + (done === all.length ? T('ready') : '');
       }
       $('checks').addEventListener('change', function (e) {
         var i = e.target.dataset.i; if (i === undefined) return;
         saved[i] = e.target.checked; store.set('francos_srv_checks', JSON.stringify(saved)); updProg();
       });
       updProg();
+      window.__applyLang = function () { applyStatic(); renderChecks(); updProg(); regenAds(); renderLog(); setPiholeLabel(); aplicarTema(); };
+      applyLangInit();
     })();
   </script>
 </body>

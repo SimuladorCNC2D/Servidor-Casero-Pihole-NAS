@@ -246,6 +246,7 @@
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
     @media print { .ad-col, .ad, .topbar, .toc, #dock, #modalLayer, .copy { display:none !important; } .page { display:block; } }
   </style>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 <header class="topbar">
@@ -952,5 +953,8 @@ docker image prune -f</code></pre></div>
       applyLangInit();
     })();
   </script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
 </body>
 </html>

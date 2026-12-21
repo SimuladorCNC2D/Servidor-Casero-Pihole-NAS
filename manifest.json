@@ -35,9 +35,5 @@
       "type": "image/png",
       "label": "Servidor casero Pi-hole + NAS"
     }
-  ],
-  "display_override": [
-    "fullscreen",
-    "standalone"
   ]
 }
